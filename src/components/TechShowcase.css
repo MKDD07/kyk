@@ -1,0 +1,257 @@
+/* ==========================================================================
+   KYK INDIA — WATER TECHNOLOGY (Full-Width Charcoal Sticky Stack)
+   Solid opaque charcoal cards, image left, crisp light text right — zero bleed
+   ========================================================================== */
+
+.ts-stack-section {
+  background-color: var(--color-bg);
+}
+
+.ts-stack-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.ts-stack-header__copy {
+  max-width: 40rem;
+}
+
+.ts-stack-title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.ts-stack-sub {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-base);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+.ts-stack-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ts-stack-count {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}
+
+.ts-stack-track {
+  width: 7.5rem;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.ts-stack-fill {
+  height: 100%;
+  width: 25%;
+  background-color: var(--color-primary);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Full-Width Solid Charcoal Stacking Cards */
+.ts-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.ts-stack-card {
+  position: sticky;
+  top: calc(6rem + var(--stack-index, 0) * 18px);
+  z-index: calc(1 + var(--stack-index, 0));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: clamp(28rem, 42vw, 36rem);
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #1f2128;
+  border: 0;
+  box-shadow: none;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.ts-stack-card__media {
+  position: relative;
+  min-height: clamp(22rem, 34vw, 30rem);
+  background-color: #15171d;
+  overflow: hidden;
+}
+
+.ts-stack-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(21, 23, 29, 0.16) 0%,
+    rgba(31, 33, 40, 0.25) 62%,
+    #1f2128 100%
+  );
+}
+
+.ts-stack-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-stack-card__body {
+  padding: clamp(2rem, 4.5vw, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  background-color: #1f2128;
+  color: #f4f5f8;
+}
+
+.ts-stack-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ts-stack-card__meta .ts-stack-count {
+  color: #9ba1b2;
+  font-size: 0.72rem;
+}
+
+.ts-stack-card__num {
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a8aef0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-stack-card__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.ts-stack-card__text {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--lh-relaxed);
+  color: #c6cad6;
+  max-width: 44ch;
+}
+
+.ts-stack-facts {
+  margin: 0.5rem 0 0;
+  border: 0;
+}
+
+.ts-stack-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border: 0;
+}
+
+.ts-stack-fact dt {
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ba1b2;
+}
+
+.ts-stack-fact dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: #ffffff;
+  text-align: right;
+}
+
+/* Theme pH spectrum bar inside Card 02 */
+.ts-ph {
+  padding-top: 0.5rem;
+}
+
+.ts-ph__bar {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    to right,
+    #d64653,
+    #f18338 20%,
+    #e7b927 35%,
+    #20a669 50%,
+    #079dbd 65%,
+    #3667d6 80%,
+    #7946bc
+  );
+}
+
+.ts-ph__labels {
+  margin-top: 0.45rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #a9aebf;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .ts-stack-card {
+    position: sticky;
+    top: calc(4.75rem + var(--stack-index, 0) * 14px);
+    grid-template-columns: 1fr;
+    border-radius: 20px;
+    min-height: 0;
+  }
+
+  .ts-stack-card__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .ts-stack-card__media::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(21, 23, 29, 0.1) 0%,
+      rgba(31, 33, 40, 0.25) 65%,
+      #1f2128 100%
+    );
+  }
+
+  .ts-stack-card__body {
+    padding: 1.5rem 1.35rem 1.75rem;
+  }
+
+  .ts-stack-progress {
+    display: none;
+  }
+}

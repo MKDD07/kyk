@@ -1,0 +1,53 @@
+.kyk-chat-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 100px;
+  background: linear-gradient(#333791, #5353a4);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px #ffffff55, 0 10px 26px #10123845;
+  transition: transform var(--motion-bounce), box-shadow var(--motion-fast), background var(--motion-fast);
+}
+
+.kyk-chat-fab i {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kyk-chat-fab:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px #ffffff66, 0 14px 32px #10123855;
+}
+
+.kyk-chat-fab:active {
+  transform: scale(0.96);
+}
+
+.kyk-chat-fab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .kyk-chat-fab {
+    right: 16px;
+    bottom: 16px;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+}

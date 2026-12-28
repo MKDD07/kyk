@@ -1,0 +1,6 @@
+{
+  "name": "KYK India — Alkaline Water Ionizers & Hydrogen Generators",
+  "description": "Official responsive homepage for KYK Corp India Pvt. Ltd., featuring medical-grade Alkaline Water Ionizers, Hydrogen Water Generators, clinical research, and free demo booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,45 @@
+/* ==========================================================================
+   KYK INDIA — HYDROGEN AIR INHALATION
+   Reuses theme classes (.h2-band, .section-title, .section-lead, .btn, .media-frame)
+   ========================================================================== */
+
+.hydrogen-air__actions {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hydrogen-air__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-tint);
+}
+
+.hydrogen-air__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hydrogen-air__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .hydrogen-air__band {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}

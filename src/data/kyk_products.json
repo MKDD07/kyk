@@ -1,0 +1,1072 @@
+{
+  "brand": "KYK India",
+  "website": "https://www.kykindia.com/",
+  "contact": {
+    "email": "info@kykindia.com",
+    "phone": "+91-9999698483",
+    "address": "Suite 505-506, DLF Towers, Shivaji Marg, New Delhi 110015"
+  },
+  "price_list": {
+    "url": "https://www.kykindia.com/wp-content/uploads/2026/05/KYK-India-MRP-List-June-01_06_2026-.pdf",
+    "effective_from": "2026-06-01",
+    "gst": "18% included"
+  },
+  "categories": [
+    {
+      "id": "alkaline-water-ionizers",
+      "name": "Alkaline Water Ionizers",
+      "url": "https://www.kykindia.com/alkaline-products/",
+      "products": [
+        {
+          "id": "kyk-gen2",
+          "name": "KYK Generation II / Special K1",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-generation2/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 230000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Gen2",
+                "mrp_inr": 230000
+              },
+              {
+                "variant": "Gen2 K1",
+                "mrp_inr": 230000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2025/11/Kyk-Generation-2-Special-K1-1.png",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-01-at-12.37.18-1-1200x698.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-01-at-12.37.17-1-816x475.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/01-1.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/03-1.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/202304270926221944561268-e1686120464175.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "7 plates",
+            "Dual filtration",
+            "Voice alerts"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "size": "340 x 340 x 150 mm (W x H x D)",
+            "weight": "6 kg",
+            "plates": "7 solid hybrid titanium platinum",
+            "water_levels": "11 (5 alkaline, 5 acidic, 1 neutral)",
+            "ph_range": "2.5-12.5",
+            "orp": "max -750 mV, avg -450 mV",
+            "filters": "8000 L + 10000 L",
+            "installation": "Counter-top or wall"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-33000",
+          "name": "KYK 33000",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-33000/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 225000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Silver with black stripe",
+                "mrp_inr": 225000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2017/12/02.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2017/12/03.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/20230427120118437115576-e1686120940583.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "7 plates",
+            "Dual filtration",
+            "Filter sensor and control"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "size": "340 x 340 x 150 mm",
+            "weight": "6 kg",
+            "plates": "7 solid hybrid",
+            "water_levels": "5 alkaline, 5 acidic, neutral",
+            "ph_range": "2.5-12.5",
+            "orp": "max -650 mV, avg -400 mV",
+            "filters": "8000 L + 9999 L",
+            "flow_rate": "1.5-2 L/min",
+            "power": "180 VA",
+            "installation": "Counter-top or wall"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-hisha",
+          "name": "KYK Hisha",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-hisha/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 140000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "5 plates",
+                "mrp_inr": 140000
+              },
+              {
+                "variant": "7 plates",
+                "mrp_inr": 160000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2017/12/01-3.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2017/12/02-3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/03-3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/04.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/202304271201012098760827-e1686121148228.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/하이샤이미지.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Compact counter-top",
+            "Single complex filter",
+            "Ceramic valve"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "size": "220 x 322 x 100 mm",
+            "weight": "2.4 kg",
+            "plates": "5 or 7 solid",
+            "water_levels": "4 alkaline, 2 acidic, neutral",
+            "ph_range": "4-10",
+            "orp": "max -350/-450 mV",
+            "filters": "1 x 6000 L",
+            "flow_rate": "1 L/min",
+            "power": "150 VA",
+            "colour": "White with black sides"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-re3",
+          "name": "KYK RE3 / RP3",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-rp3/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 260000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "9 plates Silver",
+                "mrp_inr": 260000
+              },
+              {
+                "variant": "11 plates Silver",
+                "mrp_inr": 300000
+              },
+              {
+                "variant": "9 plates Gold",
+                "mrp_inr": 275000
+              },
+              {
+                "variant": "11 plates Gold",
+                "mrp_inr": 315000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-01-at-12.40.35-1-1200x698.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-01-at-12.40.33-1200x698.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/01-2.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-05-at-15.51.45-1200x698.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/02-2.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/03-2.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/RE_1_shop1_144326.png",
+              "https://www.kykindia.com/wp-content/uploads/2023/06/RE_6_shop1_145414.png",
+              "https://www.kykindia.com/wp-content/uploads/2023/06/RE_2_shop1_145432.png"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Wide LCD screen",
+            "3 filters",
+            "Aluminium front panel",
+            "Touch sensor"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "size": "425 x 314 x 134 mm (H x L x D)",
+            "weight": "5.1 kg",
+            "plates": "9 or 11 solid hybrid",
+            "water_levels": "4 alkaline, 4 acidic, neutral",
+            "ph_range": "4-10",
+            "orp": "max -850 mV, avg -550 mV",
+            "filters": "9000 + 9000 + 9999 L",
+            "flow_rate": "2-3 L/min",
+            "power": "180 VA",
+            "installation": "Counter-top or wall"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-777",
+          "name": "KYK 777 Instant Hot & Cold",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-707/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 450000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Piano Black",
+                "mrp_inr": 450000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2017/12/1.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2024/06/KYK-777-1200x698.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/4.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/8-1-1038x604.png"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2017/12/5-2.png",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/6-1.png",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/7-1.png",
+              "https://www.kykindia.com/wp-content/uploads/2017/12/7-2.png"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Instant heating and cooling",
+            "Automatic sensor faucet",
+            "4 filters",
+            "Optional UV auto-hide tap"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "size": "300 x 487 x 465 mm",
+            "weight": "20 kg",
+            "plates": "7 solid hybrid",
+            "ph_range": "4-10",
+            "orp": "max -750 mV, avg -450 mV",
+            "filters": "9000/9000/9000/10000 L",
+            "flow_rate": "2-3 L/min",
+            "power": "180 VA; 2900 W hot/cold",
+            "installation": "Counter-top"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-66000-utc",
+          "name": "KYK 66000 Under-Sink (UTC)",
+          "category_id": "alkaline-water-ionizers",
+          "url": "https://www.kykindia.com/product-kyk-66000/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 280000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Silver",
+                "mrp_inr": 280000
+              },
+              {
+                "variant": "Matte Black",
+                "mrp_inr": 295000
+              },
+              {
+                "variant": "Antique Gold",
+                "mrp_inr": 295000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2020/05/WhatsApp-Image-2020-05-11-at-13.21.40-959x558.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2020/12/WhatsApp-Image-2020-12-21-at-3.19.57-PM-825x480.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2020/05/83d3182a-0e0b-4202-9050-2863c7b89984-1100x639.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/12/WhatsApp-Image-2020-12-21-at-3.19.58-PM-825x480.jpeg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/20230427120215150448099-e1686121522768.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/FAUCET9.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/FAUCET8.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/FAUCET7.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/FAUCET2.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Electronic touch faucet",
+            "Under-sink",
+            "Single complex filter"
+          ],
+          "specifications": {
+            "product_type": "Alkaline Water Ionizer",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "connection": "Direct to tap water",
+            "cleaning": "Automatic pole exchange after every use",
+            "plates": "7 solid hybrid",
+            "water_levels": "4 alkaline, 4 acidic, neutral",
+            "ph_range": "4-10",
+            "orp": "max -750 mV, avg -450 mV",
+            "filters": "1 x 9999 L",
+            "flow_rate": "2-3 L/min",
+            "power": "130 VA",
+            "faucet_hole": "21 mm"
+          },
+          "data_notes": [
+            "Category page shows MRP 335000; product page and price list show 280000/295000, used here."
+          ],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-30000-red",
+          "name": "KYK 30000 Red",
+          "category_id": "alkaline-water-ionizers",
+          "url": null,
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 230000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "7 Hybrid",
+                "mrp_inr": 230000
+              }
+            ]
+          },
+          "images": {
+            "main": null,
+            "gallery": [],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "7 hybrid plates"
+          ],
+          "specifications": {},
+          "data_notes": [
+            "From the MRP list only; no product page or image found."
+          ],
+          "product_type": "Alkaline Water Ionizers"
+        },
+        {
+          "id": "kyk-25000-yellow",
+          "name": "KYK 25000 Yellow",
+          "category_id": "alkaline-water-ionizers",
+          "url": null,
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 230000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "7 Hybrid",
+                "mrp_inr": 230000
+              }
+            ]
+          },
+          "images": {
+            "main": null,
+            "gallery": [],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "7 hybrid plates"
+          ],
+          "specifications": {},
+          "data_notes": [
+            "From the MRP list only; no product page or image found."
+          ],
+          "product_type": "Alkaline Water Ionizers"
+        }
+      ]
+    },
+    {
+      "id": "hydrogen-water-generators",
+      "name": "Hydrogen Water Generators",
+      "url": "https://www.kykindia.com/hydrogen-generator/",
+      "products": [
+        {
+          "id": "higen1",
+          "name": "KYK Higen1+",
+          "category_id": "hydrogen-water-generators",
+          "url": "https://www.kykindia.com/higen1/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 190000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 190000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2019/01/243944501_C1Hs6Af8_kyk-hizen12B-top-01.png",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/KITCHEN-HISHA-2-1200x698.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-05-at-15.56.02-1181x686.jpeg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen-1.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen1-1.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen1-2.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen1-4.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen1-5.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/higen1-6.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/Higen1-7.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Compact counter-top",
+            "Automatic cleaning",
+            "Filter chip"
+          ],
+          "specifications": {
+            "product_type": "Hydrogen Water Generator",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "membrane": "Nafion PEM",
+            "chamber": "Tritan, BPA free",
+            "power": "70 W",
+            "size": "220 x 322 x 100 mm",
+            "weight": "2.4 kg",
+            "hydrogen_ppb": "max 1575, avg 1270",
+            "orp": "max -620 mV, avg -410 mV",
+            "filters": "1 x 6000 L",
+            "flow_rate": "0.6 L/min"
+          },
+          "data_notes": [],
+          "product_type": "Hydrogen Water Generators"
+        },
+        {
+          "id": "higen2",
+          "name": "KYK Higen2+ / Higen2+ K1",
+          "category_id": "hydrogen-water-generators",
+          "url": "https://www.kykindia.com/higen2/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 250000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Higen2+",
+                "mrp_inr": 250000
+              },
+              {
+                "variant": "Higen2+ K1",
+                "mrp_inr": 250000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2022/05/WhatsApp-Image-2022-05-31-at-10.04.36-AM.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2024/03/KYK-Higen2-K1-New-2024-e1711606802672-977x568.png",
+              "https://www.kykindia.com/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-05-at-15.52.38-1200x698.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2022/05/WhatsApp-Image-2022-05-31-at-10.04.13-AM-1.jpeg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2019/12/ED9598EC9DB4ECA0A02.png",
+              "https://www.kykindia.com/wp-content/uploads/2022/05/WhatsApp-Image-2022-05-31-at-10.04.28-AM.jpeg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "7-colour LCD",
+            "Dual filtration",
+            "Touch button"
+          ],
+          "specifications": {
+            "product_type": "Hydrogen Water Generator",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "membrane": "Nafion PEM",
+            "chamber": "Tritan, BPA free",
+            "power": "70 W",
+            "size": "340 x 340 x 150 mm",
+            "weight": "6 kg",
+            "hydrogen_ppb": "max 1800, avg 1475",
+            "orp": "max -820 mV, avg -620 mV",
+            "filters": "8000/9999 L",
+            "flow_rate": "1.2 L/min"
+          },
+          "data_notes": [],
+          "product_type": "Hydrogen Water Generators"
+        },
+        {
+          "id": "higen3",
+          "name": "KYK Higen3+ / Hym3+",
+          "category_id": "hydrogen-water-generators",
+          "url": "https://www.kykindia.com/higen3/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 300000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Silver",
+                "mrp_inr": 300000
+              },
+              {
+                "variant": "Gold",
+                "mrp_inr": 315000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2025/04/WhatsApp-Image-2025-04-01-at-12.22.24-1200x698.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2023/06/KYK-Hym3-741x431.png",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/하이젠3골드-1200x698.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/03/하이젠3실버-1200x698.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644246-1.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644295-3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644340-6.jpg"
+            ]
+          },
+          "video": "https://www.youtube.com/watch?v=WHVVFn5SOHU",
+          "features": [
+            "Triple filtration",
+            "Aluminium front panel",
+            "Voice messages"
+          ],
+          "specifications": {
+            "product_type": "Hydrogen Water Generator",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "membrane": "Nafion PEM",
+            "chamber": "Tritan, BPA free",
+            "power": "70 W",
+            "size": "314 x 425 x 124 mm",
+            "weight": "5.1 kg",
+            "hydrogen_ppb": "max 1850, avg 1475",
+            "orp": "max -920 mV, avg -620 mV",
+            "filters": "9000/9000/9999 L",
+            "flow_rate": "1.2-2.0 L/min"
+          },
+          "data_notes": [],
+          "product_type": "Hydrogen Water Generators"
+        },
+        {
+          "id": "higen4",
+          "name": "KYK Higen4+",
+          "category_id": "hydrogen-water-generators",
+          "url": "https://www.kykindia.com/higen4/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 450000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 450000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2019/01/KYK-Higen4.png",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644560-1-957x557.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644609-2.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644626-3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644657-5.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2019/12/copy-1540644690-7.jpg"
+            ]
+          },
+          "video": null,
+          "features": [
+            "Instant hot and cold hydrogen water",
+            "Hidden auto tap",
+            "4 filters"
+          ],
+          "specifications": {},
+          "data_notes": [
+            "Specifications left empty: the page's table is for the KYK 777 alkaline ionizer. Confirm with KYK."
+          ],
+          "product_type": "Hydrogen Water Generators"
+        },
+        {
+          "id": "kuf",
+          "name": "KYK Higen KUF Under-Sink",
+          "category_id": "hydrogen-water-generators",
+          "url": "https://www.kykindia.com/kyk-higen-undersink/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 335000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Silver",
+                "mrp_inr": 335000
+              },
+              {
+                "variant": "Black",
+                "mrp_inr": 350000
+              },
+              {
+                "variant": "Gold",
+                "mrp_inr": 350000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-05-at-15.49.46-1100x558.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2020/12/WhatsApp-Image-2020-12-21-at-3.19.58-PM-946x480.jpeg",
+              "https://www.kykindia.com/wp-content/uploads/2025/02/IMG_5009-1100x558.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2023/06/Under-The-Sink-Smart-faucet-2023-575x291.png",
+              "https://www.kykindia.com/wp-content/uploads/2023/06/KITCHEN-FAUCET-1100x558.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/12/WhatsApp-Image-2020-12-21-at-3.19.57-PM-946x480.jpeg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2024/04/20230614123040495608096.png",
+              "https://www.kykindia.com/wp-content/uploads/2024/04/Hydrogen-Unders.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2024/04/Hydrogen-Water-generator.jpg"
+            ]
+          },
+          "video": "https://www.youtube.com/watch?v=QSiPCNiN0S8",
+          "features": [
+            "Faucet type",
+            "Triple filtration",
+            "Under-sink"
+          ],
+          "specifications": {
+            "product_type": "Hydrogen Water Generator",
+            "manufacturer": "KYK Co. Ltd., Korea",
+            "rated_voltage": "AC220V, 50-60Hz",
+            "membrane": "Nafion PEM",
+            "chamber": "Tritan, BPA free",
+            "power": "70 W",
+            "hydrogen_ppb": "max 1850, avg 1475",
+            "orp": "max -920 mV, avg -620 mV",
+            "filters": "8000/9999/9999 L",
+            "flow_rate": "1.2-2.0 L/min",
+            "faucet_hole": "21 mm"
+          },
+          "data_notes": [
+            "Black and Gold prices come from the MRP list."
+          ],
+          "product_type": "Hydrogen Water Generators"
+        }
+      ]
+    },
+    {
+      "id": "hydrogen-air-inhalation",
+      "name": "Hydrogen Air Inhalation",
+      "url": "https://www.kykindia.com/hydrogen-air/",
+      "products": [
+        {
+          "id": "higen-a1",
+          "name": "KYK Higen A1",
+          "category_id": "hydrogen-air-inhalation",
+          "url": "https://www.kykindia.com/higen-a1/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 49000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 49000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2019/12/Higen-A1.jpg",
+            "gallery": [],
+            "detail": []
+          },
+          "video": null,
+          "features": [],
+          "specifications": {},
+          "data_notes": [
+            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+          ],
+          "product_type": "Hydrogen Air Inhalation"
+        },
+        {
+          "id": "higen-a2",
+          "name": "KYK Higen A2",
+          "category_id": "hydrogen-air-inhalation",
+          "url": "https://www.kykindia.com/higen-a2/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 259000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 259000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2019/12/Higen-A2.jpg",
+            "gallery": [],
+            "detail": []
+          },
+          "video": null,
+          "features": [],
+          "specifications": {},
+          "data_notes": [
+            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+          ],
+          "product_type": "Hydrogen Air Inhalation"
+        },
+        {
+          "id": "higen-a3",
+          "name": "KYK Higen A3",
+          "category_id": "hydrogen-air-inhalation",
+          "url": "https://www.kykindia.com/higen-a3/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 449000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 449000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2019/11/3660767146_rfqlRIow_A3-2-e1573396157381.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2019/11/29b60e2c0f5293f77d84b011605d05e0.jpg"
+            ],
+            "detail": []
+          },
+          "video": null,
+          "features": [],
+          "specifications": {},
+          "data_notes": [
+            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+          ],
+          "product_type": "Hydrogen Air Inhalation"
+        },
+        {
+          "id": "khb-88",
+          "name": "KYK KHB-88",
+          "category_id": "hydrogen-air-inhalation",
+          "url": "https://www.kykindia.com/hydrogen-air/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": "Request Call",
+            "gst_included": null,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": "Request Call"
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2020/04/KHB-88NO-PRICE-page-001.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2020/04/KHB-88NO-PRICE-page-003.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/04/KHB-88NO-PRICE-page-004-e1589119996965.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/04/KHB-88NO-PRICE-page-005-e1586967996688.jpg"
+            ],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "Hydrogen gas inhalation",
+            "Timer and concentration control",
+            "RFID"
+          ],
+          "specifications": {},
+          "data_notes": [
+            "No price published. Shown on the category page."
+          ],
+          "product_type": "Hydrogen Air Inhalation"
+        }
+      ]
+    },
+    {
+      "id": "portable-hydrogen-cap",
+      "name": "Hydrogen Portable Cap",
+      "url": "https://www.kykindia.com/portable-hydrogen-cap/",
+      "products": [
+        {
+          "id": "h2-cap",
+          "name": "Portable Hydrogen Cap",
+          "category_id": "portable-hydrogen-cap",
+          "url": "https://www.kykindia.com/portable-hydrogen-cap/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 24000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": 24000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2020/01/WhatsApp-Image-2020-01-07-at-5.18.27-PM-1.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2020/01/1.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/2.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/3.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/4-e1579017297507.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/5.jpg"
+            ],
+            "detail": [
+              "https://www.kykindia.com/wp-content/uploads/2020/01/Page_00003-e1578586645212-1024x701.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/Page_00004-1024x1024.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/Page_00005-1024x1024.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/Page_00006-1024x1024.jpg",
+              "https://www.kykindia.com/wp-content/uploads/2020/01/Page_00007-1024x1024.jpg"
+            ]
+          },
+          "video": "https://www.youtube.com/watch?v=2EkDRaRTGPE",
+          "features": [
+            "Portable"
+          ],
+          "specifications": {},
+          "data_notes": [
+            "Specifications are inside images."
+          ],
+          "product_type": "Hydrogen Portable Cap"
+        }
+      ]
+    },
+    {
+      "id": "hydrogen-mist",
+      "name": "Hydrogen Mist",
+      "url": "https://www.kykindia.com/hydrogen-mist/",
+      "products": [
+        {
+          "id": "h2-mist",
+          "name": "KYK Hydrogen Mist",
+          "category_id": "hydrogen-mist",
+          "url": "https://www.kykindia.com/hydrogen-mist/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": "Request Call",
+            "gst_included": null,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": "Request Call"
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2020/05/Document-page-001-e1588840437339.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2020/05/Document-page-002-e1588840057273.jpg"
+            ],
+            "detail": []
+          },
+          "video": "https://www.youtube.com/watch?v=8xKCwN5_y8Q",
+          "features": [],
+          "specifications": {},
+          "data_notes": [
+            "Details are inside images; no price in page text."
+          ],
+          "product_type": "Hydrogen Mist"
+        }
+      ]
+    },
+    {
+      "id": "commercial-units",
+      "name": "RINA Commercial Unit",
+      "url": "https://www.kykindia.com/bottling-unit/",
+      "products": [
+        {
+          "id": "rina",
+          "name": "KYK RINA Commercial Unit",
+          "category_id": "commercial-units",
+          "url": "https://www.kykindia.com/bottling-unit/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": "Request Call",
+            "gst_included": null,
+            "variants": [
+              {
+                "variant": "Standard",
+                "mrp_inr": "Request Call"
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2024/05/KYK-RINA-INFO_page-0001.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2024/05/KYK-RINA-INFO_page-0002.jpg"
+            ],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "Alkaline water bottling plant",
+            "No wastage",
+            "Easy servicing"
+          ],
+          "specifications": {
+            "output": "10-20 L/min",
+            "capacity": "1000 L/hour",
+            "technology": "Natural catalyst"
+          },
+          "data_notes": [
+            "No price published."
+          ],
+          "product_type": "RINA Commercial Unit"
+        }
+      ]
+    },
+    {
+      "id": "hot-cold-purifier",
+      "name": "Instant Hot & Cold Purifier",
+      "url": "https://www.kykindia.com/repia-88-hot-cold-alkaline-hydrogen-purifier/",
+      "products": [
+        {
+          "id": "repia-88",
+          "name": "KYK REPIA 88 Hot & Cold",
+          "category_id": "hot-cold-purifier",
+          "url": "https://www.kykindia.com/repia-88-hot-cold-alkaline-hydrogen-purifier/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 149000,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "White",
+                "mrp_inr": 149000
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-13-at-19.00.27-1024x1004.jpeg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2024/11/20230427115242115683749-min.jpg"
+            ],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "Instant hot and cold",
+            "4 filters"
+          ],
+          "specifications": {
+            "size": "280 x 520 x 380 mm (W x H x D)",
+            "plates": "Patented natural catalyst",
+            "ph": "Alkaline and neutral",
+            "colour": "White"
+          },
+          "data_notes": [],
+          "product_type": "Instant Hot & Cold Purifier"
+        }
+      ]
+    },
+    {
+      "id": "shower-head",
+      "name": "Alkaline H2 Shower Head",
+      "url": "https://www.kykindia.com/my-spa-k-premium-shower/",
+      "products": [
+        {
+          "id": "my-spa-k",
+          "name": "MY SPA K Premium Shower",
+          "category_id": "shower-head",
+          "url": "https://www.kykindia.com/my-spa-k-premium-shower/",
+          "price": {
+            "currency": "INR",
+            "starting_mrp": 14999,
+            "gst_included": true,
+            "variants": [
+              {
+                "variant": "White",
+                "mrp_inr": 14999
+              }
+            ]
+          },
+          "images": {
+            "main": "https://www.kykindia.com/wp-content/uploads/2024/11/MY-SPA-K-Premium-shower.jpg",
+            "gallery": [
+              "https://www.kykindia.com/wp-content/uploads/2024/11/20241008180524777421661-min.jpg"
+            ],
+            "detail": []
+          },
+          "video": null,
+          "features": [
+            "Three-layer head filter"
+          ],
+          "specifications": {
+            "dimensions": "80 x 80 x 270 mm",
+            "weight": "250 g",
+            "expected_life": "10 years (pre-filter replaced)",
+            "colour": "White"
+          },
+          "data_notes": [],
+          "product_type": "Alkaline H2 Shower Head"
+        }
+      ]
+    }
+  ]
+}
