@@ -178,7 +178,7 @@ export default function Header() {
           </button>
         <a href="#home" onClick={() => setMobileOpen(false)} className="kyk-header__brand" aria-label="KYK India Home">
           <img
-            src="/assets/kyk-logo-white.png"
+            src={`${import.meta.env.BASE_URL}assets/kyk-logo-white.png`}
             alt="KYK India"
             className="kyk-header__logo"
             width={132}

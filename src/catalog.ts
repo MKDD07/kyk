@@ -18,7 +18,7 @@ export function modelPrice(model: Model) {
 
 export function localPhoto(model: Model) {
   const main = model.images.main;
-  return main && '/assets/catalog/' + model.id + '.' + main.split('.').pop();
+  return main && `${import.meta.env.BASE_URL}assets/catalog/${model.id}.${main.split('.').pop()}`;
 }
 
 // Shared by the React menu and the page carousels.

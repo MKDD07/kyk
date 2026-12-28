@@ -44,7 +44,7 @@ export default function HydrogenAirSection() {
           <div className="h2-band__media">
             <div className="media-frame hydrogen-air__video">
               <img
-                src="/assets/hydrogen-air-poster.jpg"
+                src={`${import.meta.env.BASE_URL}assets/hydrogen-air-poster.jpg`}
                 alt="Minimalist home wellness interior featuring pure water micro-bubbles"
                 className="hydrogen-air__poster"
                 loading="lazy"

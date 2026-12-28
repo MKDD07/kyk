@@ -18,7 +18,7 @@ const TOPICS: Topic[] = [
     label: 'Molecular Hydrogen',
     title: 'Pure dissolved hydrogen without ozone',
     body: 'DuPont Nafion™ proton-exchange membranes separate hydrogen gas cleanly at neutral drinking pH, producing smooth water free of ozone or metallic taste.',
-    image: '/src/assets/images/kyk_molecular_h2_1797916513865.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/kyk_molecular_h2_1797916513865.jpg`,
     alt: 'Pure water infused with fine molecular hydrogen micro-bubbles',
     facts: [
       ['Output', '1,570 – 1,800+ PPB dissolved H₂'],
@@ -30,7 +30,7 @@ const TOPICS: Topic[] = [
     label: 'Alkaline & pH',
     title: 'Selectable electrolysis across 11 levels',
     body: 'Solid titanium-platinum plates split filtered tap water into mild alkaline drinking modes, purified neutral water, and acidic utility levels on demand.',
-    image: '/src/assets/images/kyk_cat_alkaline_1797916513739.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/kyk_cat_alkaline_1797916513739.jpg`,
     alt: 'KYK countertop alkaline water ionizer on a modern kitchen counter',
     facts: [
       ['Plates', '5 to 11 solid titanium-platinum'],
@@ -43,7 +43,7 @@ const TOPICS: Topic[] = [
     label: 'Better Hydration',
     title: 'Crisp taste with negative ORP',
     body: 'Controlled electrolysis preserves natural electrolytes while lowering oxidation-reduction potential (ORP) compared to standard tap and bottled water.',
-    image: '/src/assets/images/kyk_tech_pouring_1797916517228.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/kyk_tech_pouring_1797916517228.jpg`,
     alt: 'Crystal-clear water pouring from a glass carafe',
     facts: [
       ['ORP Range', '-400 to -850 mV typical'],
@@ -55,7 +55,7 @@ const TOPICS: Topic[] = [
     label: 'Daily Wellness',
     title: 'Engineered for everyday home use',
     body: 'Built in South Korea under medical-device manufacturing standards with live filter alerts, voice guidance, and long-term warranty support across India.',
-    image: '/src/assets/images/kyk_hero_ionizer_1797916515134.jpg',
+    image: `${import.meta.env.BASE_URL}src/assets/images/kyk_hero_ionizer_1797916515134.jpg`,
     alt: 'KYK home water ionizer system in a minimalist kitchen',
     facts: [
       ['Warranty', '10-year plate · 5-year comprehensive'],

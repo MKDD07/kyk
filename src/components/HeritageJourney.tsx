@@ -149,7 +149,7 @@ export default function HeritageJourney() {
             aria-label="Play KYK Research and Development film"
           >
             <img
-              src="/src/assets/images/kyk02927.webp"
+              src={`${import.meta.env.BASE_URL}src/assets/images/kyk02927.webp`}
               alt="Dr. KYK (Kim Young-Kwi) — Water Scientist and Founder"
               width="1066"
               height="1600"

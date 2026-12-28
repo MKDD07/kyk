@@ -23,7 +23,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
         "Molecular hydrogen (H₂) is the smallest known antioxidant molecule. Generated through KYK's DuPont Nafion™ proton-exchange membrane and patented ozone separator, it dissolves cleanly in water to neutralize excess free radicals without leaving behind ozone or metallic residue.",
       metricLabel: "Typical Dissolved Hydrogen",
       metricValue: "1,570 – 1,800+ PPB",
-      image: "/src/assets/images/kyk_tech_pouring_1797916517228.jpg",
+      image: `${import.meta.env.BASE_URL}src/assets/images/kyk_tech_pouring_1797916517228.jpg`,
       alt: "Crystal-clear water pouring from a glass carafe into a spotless tumbler showing fine micro-bubbles",
       points: [
         "Zero ozone and magnesium-free pure hydrogen generation",
@@ -37,7 +37,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
         "Multi-layer solid titanium-platinum electrolysis plates separate source water into mineral-rich alkaline drinking water and mild acidic utility water. Users can select dedicated levels for everyday hydration, tea brewing, cooking, and produce rinsing.",
       metricLabel: "Selectable Output Range",
       metricValue: "Up to 4pH – 10pH",
-      image: "/src/assets/images/kyk_hero_ionizer_1797916515134.jpg",
+      image: `${import.meta.env.BASE_URL}src/assets/images/kyk_hero_ionizer_1797916515134.jpg`,
       alt: "KYK countertop alkaline water ionizer dispensing pure water into a glass tumbler",
       points: [
         "5 to 11 solid titanium-platinum electrolysis plates (99.99% purity)",
@@ -51,7 +51,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
         "Freshly ionized water carries crisp clarity and rich dissolved hydrogen micro-bubbles right from your tap, encouraging consistent daily water intake without single-use plastic bottles or heavy storage tanks.",
       metricLabel: "Continuous Flow Rate",
       metricValue: "2 – 3 L / min",
-      image: "/src/assets/images/kyk_cat_alkaline_1797916513739.jpg",
+      image: `${import.meta.env.BASE_URL}src/assets/images/kyk_cat_alkaline_1797916513739.jpg`,
       alt: "Minimalist countertop water ionizer in a sunlit white kitchen beside two clear water glasses",
       points: [
         "Tankless direct-flow dispensing minimizes standing water buildup",
@@ -65,7 +65,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
         "Developed across 47+ years of Korean R&D and certified under medical device GMP and ISO 13485 standards, KYK systems integrate effortlessly into family kitchens, physiotherapy studios, and corporate wellness rooms.",
       metricLabel: "Warranty Assurance",
       metricValue: "10-Yr Plate · 5-Yr Full",
-      image: "/src/assets/images/kyk_cat_hydrogen_1797916513353.jpg",
+      image: `${import.meta.env.BASE_URL}src/assets/images/kyk_cat_hydrogen_1797916513353.jpg`,
       alt: "Compact brushed aluminum hydrogen water generator filled with shimmering micro-bubbles",
       points: [
         "Backed by Seoul National University Hospital IRB-approved pilot research",
@@ -458,7 +458,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
     slide.className = "swiper-slide";
     slide.innerHTML = `
       <button class="cert-tile" type="button" aria-haspopup="dialog">
-        <span><img src="/assets/certificates/${file}" alt="" loading="lazy" decoding="async"
+        <span><img src="${import.meta.env.BASE_URL}assets/certificates/${file}" alt="" loading="lazy" decoding="async"
           ${id <= 30 ? "data-captioned" : ""}></span>
         ${label}
       </button>`;
