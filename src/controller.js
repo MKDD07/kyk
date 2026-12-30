@@ -1225,7 +1225,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
     if (!textEl || prefersReducedMotion) return;
 
     const headlines = [
-      "Water, Reimagined. Wellness, Elevated.",
+      [...textEl.childNodes],
       "Pure Alkaline & Hydrogen-Rich Water.",
       "Korean Medical-Grade Science Since 1980.",
       "Clean, Antioxidant Hydration Every Day.",
@@ -1236,7 +1236,9 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
       textEl.classList.add("is-fading");
       window.setTimeout(() => {
         currentIdx = (currentIdx + 1) % headlines.length;
-        textEl.textContent = headlines[currentIdx];
+        const headline = headlines[currentIdx];
+        if (Array.isArray(headline)) textEl.replaceChildren(...headline);
+        else textEl.textContent = headline;
         textEl.classList.remove("is-fading");
       }, 420);
     }, 5000);

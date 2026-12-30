@@ -494,3 +494,34 @@ body:has(#kyk-menu[open])::before {
 @keyframes drawer-in { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes menu-shade { from { opacity: 0; } }
 @keyframes catalog-in { from { opacity: 0; transform: translateY(var(--space-1)); } }
+
+#kyk-menu .kyk-search {
+  grid-column: 1 / -1;
+  overflow-y: auto;
+  max-height: 60dvh;
+}
+.kyk-search form { max-width: 54rem; margin: auto; }
+.kyk-search label, .kyk-search .catalog-types a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  min-height: 44px;
+}
+.kyk-search label, .kyk-search a:is(:hover, :focus-visible) {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+}
+.kyk-search label:focus-within { outline: 2px solid var(--color-primary); }
+.kyk-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+}
+.kyk-search small { margin-left: auto; text-align: right; flex-shrink: 0; }
+.kyk-search p { padding: var(--space-2); }

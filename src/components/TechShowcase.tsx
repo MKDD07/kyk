@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { WaterBubbles } from './WaterBubbles';
 import './TechShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -102,6 +103,7 @@ export default function TechShowcase() {
       id="technology"
       aria-label="Interactive Introduction to KYK Water Technology"
     >
+      <WaterBubbles />
       <div className="container">
         <div className="ts-stack-list">
           {TOPICS.map((topic, i) => (

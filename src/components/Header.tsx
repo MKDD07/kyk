@@ -94,10 +94,69 @@ function ProductGallery({ index }: { index: number }) {
   );
 }
 
+function searchIndex() {
+  const sections = Array.from(document.querySelectorAll('main section[id]'), section => ({
+    label: section.querySelector('h1,h2')?.textContent?.replace(/\s+/g, ' ').trim()
+      || section.getAttribute('aria-label') || section.id.replaceAll('-', ' '),
+    href: '#' + section.id,
+    group: 'On this page',
+    keywords: section.id + ' ' + section.textContent,
+  }));
+  const pages = NAV_ITEMS.flatMap(item => (item.items ?? []).map(link => ({
+    ...link, group: item.label, keywords: item.label,
+  })));
+  const models = catalog.flatMap(category => category.products.map(model => ({
+    label: model.name, href: model.url || category.url,
+    group: 'Product', keywords: category.name + ' ' + model.id,
+  })));
+  return [...sections, ...models, ...pages];
+}
+
+function HeaderSearch() {
+  const [entries] = useState(searchIndex);
+  const [query, setQuery] = useState('');
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = terms.length ? entries.flatMap(entry => {
+    const title = entry.label.toLowerCase() + (entry.href.startsWith("#") ? " " + entry.href.slice(1) : "");
+    const text = title + ' ' + entry.keywords.toLowerCase();
+    if (!terms.every(term => text.includes(term))) return [];
+    return [{ ...entry, score: terms.filter(term => title.includes(term)).length + (entry.href.startsWith("#") ? 0.5 : 0) }];
+  }).sort((a, b) => b.score - a.score) : entries.filter(entry =>
+    ['#hydrogen', '#alkaline-water-stage', '#technology', '#research'].includes(entry.href));
+
+  return (
+    <aside className="kyk-search">
+      <form role="search" onSubmit={event => {
+        event.preventDefault();
+        event.currentTarget.querySelector('a')?.click();
+      }}>
+        <label>
+          <i className="ph ph-magnifying-glass" aria-hidden="true" />
+          <input type="search" aria-label="Search KYK" placeholder="Search products and topics"
+            value={query} onChange={event => setQuery(event.target.value)} />
+        </label>
+        <div className="catalog-types">
+          <h2 className="eyebrow" role="status">
+            {terms.length ? results.length + (results.length === 1 ? ' result' : ' results') : 'Suggested topics'}
+          </h2>
+          {!results.length && <p>No matches. Try “hydrogen” or a model number.</p>}
+          {results.map(result => (
+            <a key={result.href + result.label} href={result.href}>
+              <span>{result.label}</span><small>{result.group}</small>
+            </a>
+          ))}
+        </div>
+      </form>
+    </aside>
+  );
+}
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<'menu' | 'search' | null>(null);
+  const searching = activePanel === 'search';
+  const menuOpen = activePanel === 'menu';
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -112,7 +171,7 @@ export default function Header() {
     const onDocClick = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
-        setMobileOpen(false);
+        setActivePanel(null);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -121,7 +180,7 @@ export default function Header() {
 
   useEffect(() => {
     const closeMenus = () => {
-      setMobileOpen(false);
+      setActivePanel(null);
       setMobileExpanded(null);
       setOpenMenu(null);
     };
@@ -149,19 +208,20 @@ export default function Header() {
 
   useEffect(() => {
     const panel = dialog.current!;
-    if (mobileOpen) {
-      panel.show();
+    if (activePanel) {
+      if (!panel.open) panel.show();
+      panel.querySelector('input')?.focus();
       panel.scrollTop = 0;
       panel.querySelector('aside')!.scrollTop = 0;
     } else panel.close();
-  }, [mobileOpen]);
+  }, [activePanel]);
 
   return (
     <header
       ref={headerRef}
       id="site-header"
       onBlur={event => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false);
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setActivePanel(null);
       }}
       className={`kyk-header${scrolled ? ' is-scrolled' : ''}`}
     >
@@ -169,14 +229,14 @@ export default function Header() {
           <button
             type="button"
             className="kyk-menu-toggle"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-controls="kyk-menu"
-            aria-expanded={mobileOpen}
-            onClick={() => { setOpenMenu(null); setMobileExpanded(null); setCategory(-1); setMobileOpen(!mobileOpen); }}
+            aria-expanded={menuOpen}
+            onClick={() => { setOpenMenu(null); setMobileExpanded(null); setCategory(-1); setActivePanel(menuOpen ? null : 'menu'); }}
           >
-            <i className={mobileOpen ? 'ph ph-x' : 'ph ph-list'} aria-hidden="true" />
+            <i className={menuOpen ? 'ph ph-x' : 'ph ph-list'} aria-hidden="true" />
           </button>
-        <a href="#home" onClick={() => setMobileOpen(false)} className="kyk-header__brand" aria-label="KYK India Home">
+        <a href="#home" onClick={() => setActivePanel(null)} className="kyk-header__brand" aria-label="KYK India Home">
           <img
             src={`${import.meta.env.BASE_URL}assets/kyk-logo-white.png`}
             alt="KYK India"
@@ -199,7 +259,7 @@ export default function Header() {
                 key={item.label}
                 className={`kyk-nav-item${hasChildren ? ' has-dropdown' : ''}${isOpen ? ' is-open' : ''}`}
                 onMouseEnter={() => {
-                  if (!mobileOpen && window.matchMedia('(hover: hover)').matches) {
+                  if (!activePanel && window.matchMedia('(hover: hover)').matches) {
                     setOpenMenu(hasChildren ? item.label : null);
                   }
                 }}
@@ -209,13 +269,13 @@ export default function Header() {
                     type="button"
                     className="kyk-nav-link"
                     aria-expanded={isOpen}
-                    onClick={event => { setMobileOpen(false); setOpenMenu(isOpen && !event.detail ? null : item.label); }}
+                    onClick={event => { setActivePanel(null); setOpenMenu(isOpen && !event.detail ? null : item.label); }}
                   >
                     <span>{item.label}</span>
                     <i className="ph ph-caret-down kyk-nav-caret" aria-hidden="true" />
                   </button>
                 ) : (
-                  <a href={item.href} className="kyk-nav-link" onClick={() => setMobileOpen(false)}>
+                  <a href={item.href} className="kyk-nav-link" onClick={() => setActivePanel(null)}>
                     <span>{item.label}</span>
                   </a>
                 )}
@@ -240,8 +300,10 @@ export default function Header() {
 
         <div className="kyk-header__actions">
           <div className="kyk-header__icons" aria-label="Quick actions">
-            <button type="button" className="kyk-icon-btn" aria-label="Search" title="Search">
-              <i className="ph ph-magnifying-glass" aria-hidden="true" />
+            <button type="button" className="kyk-icon-btn" aria-label={searching ? 'Close search' : 'Search'}
+              aria-controls="kyk-menu" aria-expanded={searching}
+              onClick={() => { setOpenMenu(null); setActivePanel(searching ? null : 'search'); }}>
+              <i className={searching ? 'ph ph-x' : 'ph ph-magnifying-glass'} aria-hidden="true" />
             </button>
           </div>
           <a
@@ -251,7 +313,7 @@ export default function Header() {
             className="kyk-dealer-btn"
             aria-label="Become a Dealer"
             title="Become a Dealer"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => setActivePanel(null)}
           >
             <i className="ph ph-handshake" aria-hidden="true" />
             <span className="kyk-dealer-btn__label">Become a Dealer</span>
@@ -261,7 +323,7 @@ export default function Header() {
             className="kyk-demo-btn"
             aria-label="Book a Free Demo"
             title="Book a Free Demo"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => setActivePanel(null)}
             data-open-modal="demo-modal"
           >
             <i className="ph ph-calendar-check" aria-hidden="true" />
@@ -270,9 +332,10 @@ export default function Header() {
         </div>
       </div>
 
-      <dialog id="kyk-menu" ref={dialog} aria-label="Explore KYK India"
-        onCancel={() => setMobileOpen(false)}
-        onClick={event => { if (event.target === event.currentTarget || (event.target as Element).closest('a, [data-view-product]')) setMobileOpen(false); }}>
+      <dialog id="kyk-menu" ref={dialog} aria-label={searching ? 'Search KYK India' : 'Explore KYK India'}
+        onCancel={() => setActivePanel(null)}
+        onClick={event => { if (event.target === event.currentTarget || (event.target as Element).closest('a, [data-view-product]')) setActivePanel(null); }}>
+        {searching ? <HeaderSearch /> : <>
         <aside>
         {desktop && (
           <nav className="catalog-types" aria-label="Product categories">
@@ -318,7 +381,7 @@ export default function Header() {
                       <ul className="kyk-mobile-sub">
                         {item.items.map((sub) => (
                           <li key={sub.href}>
-                            <a href={sub.href} onClick={() => setMobileOpen(false)}>
+                            <a href={sub.href} onClick={() => setActivePanel(null)}>
                               <span>{sub.label}</span>
                             </a>
                           </li>
@@ -327,7 +390,7 @@ export default function Header() {
                     )}
                   </>
                 ) : (
-                  <a href={item.href} className="kyk-mobile-link" onClick={() => setMobileOpen(false)}>
+                  <a href={item.href} className="kyk-mobile-link" onClick={() => setActivePanel(null)}>
                     <span>{item.label}</span>
                   </a>
                 )}
@@ -337,7 +400,7 @@ export default function Header() {
         </nav>
 
         </aside>
-        {mobileOpen && desktop && <ProductGallery key={category} index={category} />}
+        {menuOpen && desktop && <ProductGallery key={category} index={category} />}
         <footer className="kyk-mobile-actions">
           <a href={'tel:' + contact.phone.replace(/-/g, '')}><i className="ph ph-phone" aria-hidden="true" /> {contact.phone}</a>
           <a href={'mailto:' + contact.email}><i className="ph ph-envelope-simple" aria-hidden="true" /> {contact.email}</a>
@@ -347,6 +410,7 @@ export default function Header() {
           <a href="https://www.linkedin.com/company/kykindia/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i className="ri-linkedin-fill" aria-hidden="true"></i></a>
           </div>
         </footer>
+        </>}
       </dialog>
     </header>
   );

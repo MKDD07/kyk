@@ -107,7 +107,7 @@ export default function EsteemedClients() {
       <div className="container">
         <div className="ec-head">
           <h2 id="esteemed-clients-heading" className="section-title">
-            Few of Our Esteemed Clients
+            Few of Our <span className="heading-accent">Esteemed Clients</span>
           </h2>
           <p className="ec-note">
             Leaders and owners of these organizations use KYK machines. All trademarks belong to their respective owners.

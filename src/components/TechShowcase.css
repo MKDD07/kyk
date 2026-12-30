@@ -255,3 +255,36 @@
     display: none;
   }
 }
+
+/* Clip the bubbles independently so the stack keeps its sticky positioning. */
+.ts-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.ts-bubbles span {
+  position: absolute;
+  bottom: -20px;
+  aspect-ratio: 1;
+  background-size: contain;
+  animation: ts-rise linear infinite paused, ts-drift ease-in-out infinite alternate paused;
+}
+
+.ts-bubbles.is-visible span { animation-play-state: running; }
+
+@keyframes ts-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100cqh - 40px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-bubbles { display: none; }
+}
+
+@keyframes ts-drift {
+  from { translate: -9px 0; }
+  to { translate: 9px 0; }
+}

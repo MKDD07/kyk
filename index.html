@@ -250,7 +250,7 @@
 
         <div class="container hero__container">
           <h1 id="hero-heading" class="hero__title hero__title--bottom" aria-live="polite">
-            <span id="hero-rotating-text">Water, Reimagined. Wellness, Elevated.</span>
+            <span id="hero-rotating-text">Water, <span class="heading-accent">Reimagined.</span> Wellness, <span class="heading-accent">Elevated.</span></span>
           </h1>
         </div>
       </section>
@@ -341,41 +341,32 @@
           <div class="split-grid">
             <!-- Left: Human Clinical Trials -->
             <div class="clinical-card" data-reveal>
-              <p class="eyebrow">Peer-Reviewed Evidence</p>
-              <h2 id="research-heading" class="section-title section-title--md">
-                Human Clinical Trials
-              </h2>
-              <p class="clinical-card__institution">
-                Seoul National University Hospital · IRB-Approved
+              <div class="clinical-card__head">
+                <h2 id="research-heading" class="section-title section-title--md">
+                  Human <span class="heading-accent">Clinical Trials</span>
+                </h2>
+                <button type="button" class="btn btn--primary" data-open-modal="study-modal">
+                  View Study <i class="ri-file-text-line" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="clinical-card__institution">Seoul National University Bundang Hospital</p>
+              <p class="clinical-card__body">
+                This IRB-approved pilot study enrolled 27 people with diarrhea-predominant irritable bowel syndrome (IBS-D).
+                Researchers compared drinking at least 2 liters of alkaline-reduced water daily with drinking placebo water.
+                The difference in symptom response rates was not statistically significant.
               </p>
-
-              <div class="clinical-metric">
-                <span class="clinical-metric__value">85.7%</span>
-                <span class="clinical-metric__caption">
-                  Observed symptom improvement rate in the active KYK trial group.
-                </span>
-              </div>
-
-              <div class="clinical-tags" aria-label="Study details">
-                <span>Double-blind</span>
-                <span>Placebo-controlled</span>
-                <span>IRB-approved</span>
-              </div>
-
-              <button
-                type="button"
-                class="btn btn--primary"
-                data-open-modal="study-modal"
-              >
-                <span>View Study</span>
-                <i class="ri-file-text-line" aria-hidden="true"></i>
-              </button>
+              <dl class="clinical-results" aria-label="Symptom response rates and study duration">
+                <div><dt>Alkaline water</dt><dd>61.5%</dd></div>
+                <div><dt>Placebo</dt><dd>42.9%</dd></div>
+                <div><dt>Trial duration</dt><dd>8 wks</dd></div>
+              </dl>
+              <img class="clinical-card__image" src="./assets/why02.jpg" alt="Researchers working in a laboratory" width="1920" height="450" loading="lazy" />
             </div>
 
             <!-- Right: FAQ Accordion -->
             <div class="faq-col" id="faq" data-reveal>
               <p class="eyebrow">Common Questions</p>
-              <h2 class="section-title section-title--md">Frequently Asked Questions</h2>
+              <h2 class="section-title section-title--md">Frequently Asked <span class="heading-accent">Questions</span></h2>
 
               <div class="accordion" id="faq-accordion">
                 <div class="accordion-item is-open">
@@ -478,6 +469,32 @@
                     <p>
                       In South Korea, certified alkaline water ionizers are recognized for assisting with four gastrointestinal concerns: chronic diarrhea, indigestion, abnormal fermentation, and excess stomach acidity. Hydrogen-rich hydration also supports recovery, daily comfort, and reduced oxidative stress.
                     </p>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button type="button" class="accordion-trigger" aria-expanded="false"
+                      aria-controls="faq-panel-4" id="faq-btn-4">
+                      <span>Should I choose a countertop or under-sink model?</span>
+                      <i class="ri-add-line" aria-hidden="true"></i>
+                    </button>
+                  </h3>
+                  <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                    <p>A countertop unit keeps the controls within reach and takes up space beside the sink. An under-sink unit frees up counter space but needs room in the cabinet. Measure both areas and check the faucet requirements for the model you’re considering.</p>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button type="button" class="accordion-trigger" aria-expanded="false"
+                      aria-controls="faq-panel-5" id="faq-btn-5">
+                      <span>How can I book a free demo?</span>
+                      <i class="ri-add-line" aria-hidden="true"></i>
+                    </button>
+                  </h3>
+                  <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+                    <p>Select <strong>Free Demo</strong> in the header, enter your contact details and submit the form. If you’re comparing models, have your kitchen measurements and a photo of your faucet handy for the demo.</p>
                   </div>
                 </div>
               </div>
@@ -645,10 +662,10 @@
             <div class="standards-intro">
               <p class="eyebrow">Global Recognition</p>
               <h2 id="certs-highlights-heading" class="section-title">
-                Certifications &amp; Standards
+                Certifications <span class="heading-accent">&amp; Standards</span>
               </h2>
               <p class="section-lead">
-                Independently audited for medical-device quality, electrical safety, and clean manufacturing across South Korea, the US, and Europe.
+                Explore the standards behind KYK water systems, from quality checks during manufacturing to limits on hazardous substances in electronic components.
               </p>
             </div>
 
@@ -1201,7 +1218,7 @@
         <div class="modal__head">
           <div>
             <p class="eyebrow">IRB-Approved Research Summary</p>
-            <h2 id="study-modal-title" class="modal__title">Seoul National University Hospital Study</h2>
+            <h2 id="study-modal-title" class="modal__title">Seoul National University Bundang Hospital Study</h2>
           </div>
           <button type="button" class="icon-btn" data-close-modal aria-label="Close study modal">
             <i class="ri-close-line" aria-hidden="true"></i>
@@ -1211,7 +1228,7 @@
           <dl class="modal-meta-grid">
             <div>
               <dt>Institution</dt>
-              <dd>Seoul National University Hospital</dd>
+              <dd>Seoul National University Bundang Hospital</dd>
             </div>
             <div>
               <dt>Protocol</dt>
@@ -1219,15 +1236,18 @@
             </div>
             <div>
               <dt>Observed Outcome</dt>
-              <dd>85.7% symptom improvement rate reported</dd>
+              <dd>61.5% responded with alkaline-reduced water vs. 42.9% with placebo</dd>
             </div>
             <div>
               <dt>Focus Area</dt>
-              <dd>Alkaline-reduced water &amp; gastrointestinal wellness</dd>
+              <dd>Diarrhea-predominant irritable bowel syndrome (IBS-D)</dd>
             </div>
           </dl>
           <p>
-            Evaluated using KYK medical-grade water generators, the placebo-controlled study examined the daily consumption of alkaline-reduced water on digestive comfort. Findings from the research collaboration were published in peer-reviewed international medical literature indexed by Hindawi.
+            Eight of 13 participants who drank alkaline-reduced water and six of 14 who drank placebo water
+            reported symptom relief for more than four of the eight weeks. The difference was not statistically
+            significant (p = 0.449).
+            <a href="https://pubmed.ncbi.nlm.nih.gov/29849734/">Read the study on PubMed</a>
           </p>
           <p class="modal-footnote">
             Note: KYK alkaline water ionizers and hydrogen water generators are wellness and filtration appliances; they are not intended to replace prescribed medical diagnosis or treatment.
