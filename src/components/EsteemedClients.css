@@ -1,0 +1,196 @@
+/* ==========================================================================
+   KYK INDIA — FEW OF OUR ESTEEMED CLIENTS
+   Clean borderless circular portrait strip + seamless full-color logo marquee
+   ========================================================================== */
+
+.ec-section {
+  background-color: var(--color-bg);
+  padding-top: var(--section-space);
+  padding-bottom: calc(var(--section-space) * 1.4);
+  overflow-x: clip;
+}
+
+.ec-head {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto clamp(var(--space-4), 4vw, var(--space-6));
+}
+
+.ec-note {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Portrait Strip (Zero boxes / Zero borders) ---------- */
+.ec-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding-block: var(--space-1);
+}
+
+.ec-slide {
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ec-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.ec-person__avatar {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background-color: var(--color-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+  margin-bottom: var(--space-2);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ec-person:hover .ec-person__avatar {
+  transform: translateY(-4px);
+}
+
+.ec-person__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.ec-person__avatar--photo {
+  padding: 0;
+}
+
+.ec-person__avatar--photo img {
+  object-fit: cover;
+  object-position: center top;
+  mix-blend-mode: normal;
+}
+
+.ec-person__initials {
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-primary);
+}
+
+.ec-person__name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  line-height: var(--lh-snug);
+}
+
+.ec-person__role {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+/* ---------- Single Flat Logo Marquee Strip (No bg / No shadow / 0 deg) ---------- */
+.ec-marquee {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  width: 100%;
+  overflow: hidden;
+  padding-block: var(--space-2);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ec-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  width: max-content;
+  animation: ec-marquee-left 40s linear infinite;
+}
+
+.ec-marquee:hover .ec-marquee__track {
+  animation-play-state: paused;
+}
+
+.ec-marquee__item {
+  height: 78px;
+  min-width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ec-marquee__item img {
+  height: 100%;
+  width: auto;
+  max-width: 170px;
+  max-height: 72px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+@keyframes ec-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1024px) {
+  .ec-marquee__item {
+    height: 62px;
+    min-width: 110px;
+  }
+  .ec-marquee__item img {
+    max-width: 140px;
+    max-height: 58px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ec-marquee__item {
+    height: 48px;
+    min-width: 90px;
+  }
+  .ec-marquee__item img {
+    max-width: 115px;
+    max-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    padding-inline: var(--container-pad);
+  }
+}

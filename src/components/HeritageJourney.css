@@ -1,246 +1,293 @@
 /* ==========================================================================
-   KYK INDIA — BRAND HERITAGE & INTERACTIVE JOURNEY
-   Flows directly from the Dr. KYK parallax banner above
+   KYK INDIA — HERITAGE TIMELINE
+   Clean centered heading + precision GSAP stroke/dots + fade-image year card
    ========================================================================== */
 
 .hj-section {
   background: transparent;
-  padding-top: clamp(3.5rem, 6vw, 5.5rem);
-  padding-bottom: clamp(4rem, 7vw, 6rem);
+  padding-block: var(--section-space);
 }
 
-/* Part 1: Brand Heritage Split */
-.hj-grid {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.hj-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 100%;
-}
-
-.hj-title {
-  margin: 0;
-  width: 100%;
-  font-size: clamp(1.9rem, 1.45rem + 1.5vw, 2.75rem);
-  font-weight: var(--fw-semibold);
-  line-height: 1.1;
-  letter-spacing: -0.028em;
-  color: var(--color-ink);
-  text-wrap: wrap;
-}
-
-.hj-text {
-  margin: 0;
-  font-size: var(--text-base);
-  line-height: var(--lh-relaxed);
-  color: var(--color-text);
-  width: 100%;
-  max-width: none;
-}
-
-.hj-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 0;
-  padding: 0;
-  background-color: var(--color-ink);
-  cursor: pointer;
-}
-
-.hj-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hj-media:hover img {
-  transform: scale(1.04);
-}
-
-.hj-media::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 46%;
-  pointer-events: none;
-  background: linear-gradient(to top, rgba(16, 19, 48, 0.72) 0%, transparent 100%);
-}
-
-.hj-media__caption {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.35rem;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-  text-align: left;
-  color: #ffffff;
-}
-
-.hj-media__caption strong {
-  font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
-}
-
-.hj-media__caption span {
-  font-size: var(--text-xs);
-  color: rgba(255, 255, 255, 0.82);
-}
-
-/* 3 Editorial Pillars */
-.hj-pillars {
-  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-border);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.hj-pillar strong {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-primary);
-  margin-bottom: 0.35rem;
-}
-
-.hj-pillar p {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--color-text);
-}
-
-/* Part 2: Centered Scroll-Following Card Timeline */
-.hj-journey {
-  margin-top: clamp(3.5rem, 6vw, 5rem);
-  padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.hj-journey__head {
-  margin: 0 auto clamp(2.25rem, 4vw, 3rem);
-  max-width: 38rem;
+.hj-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
   text-align: center;
 }
 
-.hj-timeline-cards {
-  position: relative;
-  max-width: 58rem;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.hj-journey__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
-.hj-spine {
+/* Left Rail & Exact Centered Dots */
+.hj-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  --rail-x: 12px;
+  --rail-top: 24px;
+  --rail-height: calc(100% - 48px);
+}
+
+.hj-rail {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
+  left: calc(var(--rail-x) - 1px);
+  top: var(--rail-top);
   width: 2px;
-  transform: translateX(-50%);
-  background-color: var(--color-border);
+  height: var(--rail-height);
+  border-radius: 999px;
+  background-color: #e2e8f0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.hj-spine__fill {
+.hj-rail__fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, #333791, #5353a4);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #333791 0%, #5353a4 100%);
   transform-origin: top center;
   transform: scaleY(0);
 }
 
-.hj-tcard {
+.hj-step {
   position: relative;
-  width: calc(50% - 2rem);
-  padding: 1.4rem 1.65rem;
-  border-radius: 18px;
-  background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  align-self: flex-start;
-}
-
-.hj-tcard:nth-of-type(even) {
-  align-self: flex-end;
-}
-
-.hj-tcard__when {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1.5rem 0 1.5rem 2.75rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: opacity 260ms ease;
 }
 
-.hj-tcard__year {
-  font-size: var(--text-lg);
+.hj-step__dot {
+  position: absolute;
+  left: var(--rail-x);
+  top: 2.05rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  background-color: #cbd5e1;
+  box-shadow: 0 0 0 5px #ffffff;
+  z-index: 2;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms ease,
+    box-shadow 280ms ease;
+}
+
+.hj-step.is-past .hj-step__dot {
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+.hj-step.is-active .hj-step__dot {
+  background-color: var(--color-primary);
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow:
+    0 0 0 5px #ffffff,
+    0 0 0 9px rgba(51, 55, 145, 0.18);
+}
+
+.hj-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hj-step__meta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  transition: color 240ms ease;
+}
+
+.hj-step__year {
+  font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.15rem);
   font-weight: var(--fw-semibold);
-  letter-spacing: -0.025em;
-  color: var(--color-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #cbd5e1;
   font-variant-numeric: tabular-nums;
+  transition: color 260ms ease;
 }
 
-.hj-tcard__loc {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.hj-tcard__title {
-  margin: 0 0 0.35rem;
+.hj-step__title {
   font-size: var(--text-base);
   font-weight: var(--fw-semibold);
-  color: var(--color-ink);
+  color: #94a3b8;
+  line-height: 1.35;
+  transition: color 260ms ease;
 }
 
-.hj-tcard__desc {
-  margin: 0;
+.hj-step__desc {
+  display: none;
+  margin-top: 0.35rem;
   font-size: var(--text-sm);
   line-height: var(--lh-relaxed);
   color: var(--color-text);
 }
 
+.hj-step:hover .hj-step__year,
+.hj-step:hover .hj-step__title {
+  color: #475569;
+}
+
+.hj-step.is-past .hj-step__year {
+  color: #64748b;
+}
+
+.hj-step.is-past .hj-step__title {
+  color: #475569;
+}
+
+.hj-step.is-active .hj-step__meta {
+  color: var(--color-primary);
+}
+
+.hj-step.is-active .hj-step__year {
+  color: var(--color-ink);
+}
+
+.hj-step.is-active .hj-step__title {
+  color: var(--color-ink);
+}
+
+/* Right: Sticky Year Card with Full Right-Side Image & Light White Fade */
+.hj-showcase-wrap {
+  position: sticky;
+  top: clamp(5.5rem, 14vh, 8.5rem);
+}
+
+.hj-showcase {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(22rem, 30vw, 28rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 3.5vw, 3.25rem);
+  border-radius: 28px;
+  background-color: #ffffff;
+  border: 0;
+  box-shadow: none;
+}
+
+.hj-showcase__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hj-showcase__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hj-showcase__img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hj-showcase__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff 32%,
+    rgba(255, 255, 255, 0.92) 48%,
+    rgba(255, 255, 255, 0.45) 72%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+}
+
+.hj-showcase__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 62%;
+}
+
+.hj-showcase__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.hj-showcase__meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hj-showcase__year {
+  font-size: clamp(2.75rem, 2rem + 2.4vw, 4.25rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hj-showcase__divider {
+  height: 1px;
+  width: 100%;
+  max-width: 18rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) 0;
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+.hj-showcase__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.hj-showcase__desc {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: #334155;
+  max-width: 44ch;
+}
+
 @media (max-width: 960px) {
-  .hj-grid {
+  .hj-journey__layout {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
 
-  .hj-pillars {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-}
-
-@media (max-width: 720px) {
-  .hj-spine {
-    left: 0.75rem;
-    transform: none;
+  .hj-showcase-wrap {
+    display: none;
   }
 
-  .hj-tcard,
-  .hj-tcard:nth-of-type(even) {
-    width: calc(100% - 2rem);
-    align-self: flex-end;
+  .hj-step__desc {
+    display: block;
   }
 }

@@ -16,7 +16,34 @@ export function modelPrice(model: Model) {
   return (varies ? 'From ' : '') + formatPrice(starting_mrp);
 }
 
+const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
+  'kyk-33000': 'assets/Products/KYK_33000.png',
+  'higen2': 'assets/Products/KYK_33000.png',
+  'kyk-777': 'assets/Products/KYK_777.png',
+  'higen4': 'assets/Products/KYK_777.png',
+  'kyk-gen2': 'assets/Products/KYK_Generatation.png',
+  'higen3': 'assets/Products/KYK_Higen3.png',
+  'kyk-hisha': 'assets/Products/KYK_Hisha.png',
+  'kyk-re3': 'assets/Products/KYK_RE3.png',
+  'higen1': 'assets/Products/kyk_Higen1.png',
+  'h2-mist': 'assets/collections/hydrogen-mist.png',
+  'h2-cap': 'assets/collections/portable-hydrogen-cap.png',
+  'higen-a3': 'assets/collections/hydrogen-air-inhalation.png',
+  'rina': 'assets/Products/KYK_RINA.png',
+  'kyk-66000-utc': 'assets/Products/KYK_66000.png',
+  'kuf': 'assets/Products/KYK_66000.png',
+  'my-spa-k': 'assets/Products/MY_SPA_K.png',
+  'higen-a1': 'assets/Products/KYK_Higen_A1.png',
+  'repia-88': 'assets/Products/KYK_REPIA_88.png',
+  'higen-a2': 'assets/Products/Higen_A2.png',
+  'khb-88': 'assets/Products/KYK_KHB_88.png',
+};
+
 export function localPhoto(model: Model) {
+  const override = PRODUCT_IMAGE_OVERRIDES[model.id];
+  if (override) {
+    return `${import.meta.env.BASE_URL}${override}`;
+  }
   const main = model.images.main;
   return main && `${import.meta.env.BASE_URL}assets/catalog/${model.id}.${main.split('.').pop()}`;
 }

@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .ts-stack-section {
-  background-color: var(--color-bg);
+  background-color: transparent;
 }
 
 .ts-stack-header {

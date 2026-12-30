@@ -244,6 +244,18 @@ export default function Header() {
               <i className="ph ph-magnifying-glass" aria-hidden="true" />
             </button>
           </div>
+          <a
+            href="https://www.kykindia.com/distributor-enquiry/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kyk-dealer-btn"
+            aria-label="Become a Dealer"
+            title="Become a Dealer"
+            onClick={() => setMobileOpen(false)}
+          >
+            <i className="ph ph-handshake" aria-hidden="true" />
+            <span className="kyk-dealer-btn__label">Become a Dealer</span>
+          </a>
           <button
             type="button"
             className="kyk-demo-btn"
@@ -253,7 +265,7 @@ export default function Header() {
             data-open-modal="demo-modal"
           >
             <i className="ph ph-calendar-check" aria-hidden="true" />
-            <span className="kyk-demo-btn__label">Book a Free Demo</span>
+            <span className="kyk-demo-btn__label">Free Demo</span>
           </button>
         </div>
       </div>

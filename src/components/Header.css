@@ -116,17 +116,89 @@
   }
 }
 .kyk-demo-btn {
-  padding: 0 20px;
-  gap: 8px;
+  padding: 0 16px;
+  gap: 7px;
   color: white;
   background: linear-gradient(#333791, #5353a4);
   box-shadow: 0 0 0 3px #ffffff55, 0 6px 18px #10123830;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
 }
-.kyk-demo-btn i { font-size: 18px; }
+.kyk-demo-btn i { font-size: 17px; }
 .kyk-demo-btn:hover { background: var(--color-primary); }
+@property --dealer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.kyk-dealer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    conic-gradient(
+      from var(--dealer-angle),
+      #4285f4,
+      #34a853,
+      #fbbc05,
+      #ea4335,
+      #4285f4
+    ) border-box;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  animation: kyk-dealer-spin 3.8s linear infinite;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+.kyk-dealer-btn i {
+  font-size: 16px;
+  color: #ffffff;
+}
+.kyk-dealer-btn:hover {
+  background:
+    linear-gradient(#1e293b, #1e293b) padding-box,
+    conic-gradient(
+      from var(--dealer-angle),
+      #4285f4,
+      #34a853,
+      #fbbc05,
+      #ea4335,
+      #4285f4
+    ) border-box;
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.is-scrolled .kyk-dealer-btn {
+  color: #ffffff;
+}
+@keyframes kyk-dealer-spin {
+  to { --dealer-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kyk-dealer-btn {
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .kyk-dealer-btn {
+    width: 40px;
+    padding: 0;
+  }
+  .kyk-dealer-btn__label {
+    display: none;
+  }
+}
 .kyk-header__nav { display: flex; gap: clamp(12px, calc(5vw - 52px), 30px); margin-left: -46px; }
 .kyk-nav-item { position: relative; }
 .kyk-nav-link {

@@ -2,11 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KYK India — Alkaline Water Ionizers &amp; Hydrogen Water Generators</title>
     <meta
       name="description"
-      content="Discover KYK India's South Korean medical-grade Alkaline Water Ionizers and Hydrogen Water Generators. 47+ years of R&amp;D, 10-year plate warranty, and 5-year comprehensive warranty."
+      content="Compare KYK alkaline water ionizers and hydrogen water generators in India. Explore South Korean water technology, check model specifications and book a free demo."
     />
     <meta property="og:title" content="KYK India — Water, Reimagined. Wellness, Elevated." />
     <meta
@@ -17,11 +18,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#333693" />
 
-    <!-- Google Fonts: Inter (400, 500, 600, 700) -->
+    <!-- Google Fonts: Inter and Playfair Display Italic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200..700&amp;family=Playfair+Display:ital,wght@1,400&amp;display=swap"
       rel="stylesheet"
     />
 
@@ -38,19 +39,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
     <!-- Design System & Layout Stylesheet -->
-    <link rel="stylesheet" href="./style.css" />
-    <!-- Load before the application module: Swiper 11, GSAP 3 + ScrollTrigger -->
+    <link rel="stylesheet" href="/style.css" />
+    <!-- Load before the application module: Swiper 11 -->
     <script
       defer
       src="/vendor/swiper-bundle.min.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
-    ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"
     ></script>
   </head>
   <body>
@@ -63,7 +56,7 @@
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <aside
       class="mobile-drawer"
-      id="mobile-drawer"
+      id="mobile-drawer" inert
       aria-label="Mobile navigation"
       aria-hidden="true"
       hidden
@@ -241,14 +234,14 @@
             <div class="hero__video-wrap">
               <iframe
                 id="youtube_h068"
-                frameborder="0"
+                tabindex="-1"
                 allowfullscreen=""
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
-                title="KYK Generation2 (Hydrogen Water Ionizer)"
+                title="KYK Hydrogen Air Inhalation"
                 width="640"
                 height="360"
-                src="https://www.youtube.com/embed/7o1t5YfbjPg?playlist=7o1t5YfbjPg&amp;autohide=1&amp;autoplay=1&amp;mute=1&amp;controls=0&amp;disablekb=1&amp;enablejsapi=1&amp;fs=0&amp;loop=1&amp;rel=0&amp;showinfo=0&amp;modestbranding=1&amp;playsinline=1"
+                src="https://www.youtube-nocookie.com/embed/XzdGziL_Xb8?playlist=XzdGziL_Xb8&amp;autohide=1&amp;autoplay=1&amp;mute=1&amp;controls=0&amp;disablekb=1&amp;enablejsapi=1&amp;fs=0&amp;loop=1&amp;rel=0&amp;showinfo=0&amp;modestbranding=1&amp;playsinline=1"
               ></iframe>
             </div>
           </div>
@@ -262,47 +255,19 @@
         </div>
       </section>
 
-      <!-- 3A. HERO FEATURE STRIP (Below Video, Clean Unboxed Layout) -->
-      <section class="hero-pillars" aria-label="Core water benefits">
-        <div class="container">
-          <div class="hero-features" data-reveal>
-            <div class="hero-feature">
-              <i class="ri-drop-line" aria-hidden="true"></i>
-              <div>
-                <h2 class="hero-feature__title">Alkaline Water</h2>
-                <p class="hero-feature__desc">Balanced pH output tailored for daily drinking and cooking.</p>
-              </div>
-            </div>
-            <div class="hero-feature">
-              <i class="ri-bubble-chart-line" aria-hidden="true"></i>
-              <div>
-                <h2 class="hero-feature__title">Hydrogen Rich Water</h2>
-                <p class="hero-feature__desc">Dissolved molecular H₂ delivering selective antioxidant support.</p>
-              </div>
-            </div>
-            <div class="hero-feature">
-              <i class="ri-heart-pulse-line" aria-hidden="true"></i>
-              <div>
-                <h2 class="hero-feature__title">Better Health</h2>
-                <p class="hero-feature__desc">Certified electrolysis engineered for clean everyday hydration.</p>
-              </div>
-            </div>
-            <div class="hero-feature">
-              <i class="ri-time-line" aria-hidden="true"></i>
-              <div>
-                <h2 class="hero-feature__title">Longer Life</h2>
-                <p class="hero-feature__desc">Consistent mineral-balanced wellness backed by 47+ years of R&amp;D.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- Interactive Hydrogen Bubble Section -->
+      <div id="hydrogen-section-root"></div>
+
+      <!-- Alkaline Water Scroll Sequence (moved above Alkaline Water Ionizers) -->
+      <div id="alkaline-water-stage-root"></div>
 
       <!-- Single-product categories share the final carousel. -->
       <div id="product-categories"></div>
 
-      <!-- Full-Width Dual-Layer Parallax Showcase -->
-      <section class="legacy-parallax" aria-label="KYK — Since 1980 in South Korea, Since 2013 in India">
+      <!-- Unified GSAP Story Flow: Legacy Banner → Heritage → Technology -->
+      <div class="story-flow" id="story-flow">
+        <!-- Full-Width Dual-Layer Parallax Showcase -->
+        <section class="legacy-parallax" aria-label="KYK — Since 1980 in South Korea, Since 2013 in India">
         <img
           src="./src/assets/images/banner_below_footer.png"
           alt="KYK founder Dr. Kim Young-Kwi with Forbes Korea and press recognitions"
@@ -327,102 +292,45 @@
       <!-- 4. BRAND HERITAGE & INTERACTIVE JOURNEY (React + GSAP) -->
       <div id="heritage-root"></div>
 
+        <!-- 5. INTERACTIVE WATER TECHNOLOGY SHOWCASE (Chart.js + pH Scale + GSAP) -->
+        <div id="technology-root"></div>
+      </div>
+
       <section class="container" id="ionizer-guide" aria-labelledby="ionizer-guide-title">
-        <div>
-          <img src="./assets/kyk-kitchen.jpg" alt="Silver KYK water ionizer dispensing water on a kitchen counter" loading="lazy">
-          <div>
-            <p class="eyebrow eyebrow--inverse">KYK water ionizers</p>
-            <h2 class="cta-band__title" id="ionizer-guide-title">Find the right KYK for your kitchen</h2>
-            <p class="cta-band__desc">Compare countertop and under-sink models with a KYK specialist and see which fits your space and budget.</p>
-            <button type="button" class="btn btn--primary" data-open-modal="demo-modal">Book a Free Demo</button>
+        <div class="ig-card">
+          <div class="ig-media">
+            <img class="ig-img ig-img--base" src="./assets/kyk-kitchen.jpg" alt="Silver KYK water ionizer dispensing water on a kitchen counter" loading="lazy">
+            <img class="ig-img ig-img--next" src="./assets/kyk-kitchen-next.webp" alt="KYK Special K1 alkaline water ionizer pouring pH 9.0 water into a glass on a marble countertop" loading="lazy">
+            <div class="ig-scrim" aria-hidden="true"></div>
+          </div>
+          <div class="ig-copy">
+            <div class="ig-panel ig-panel--base">
+              <p class="eyebrow eyebrow--inverse">KYK water ionizers</p>
+              <h2 class="cta-band__title" id="ionizer-guide-title">Find the right KYK for your kitchen</h2>
+              <p class="cta-band__desc">Compare countertop and under-sink models with a KYK specialist and see which fits your space and budget.</p>
+              <button type="button" class="btn btn--primary" data-open-modal="demo-modal">Book a Free Demo</button>
+            </div>
+            <div class="ig-panel ig-panel--next" inert aria-hidden="true">
+              <p class="eyebrow eyebrow--inverse">Smart daily hydration</p>
+              <h2 class="cta-band__title">Pure pH 9.0 water, effortlessly on tap</h2>
+              <p class="cta-band__desc">Experience precision electrolysis with live filter tracking, voice guidance, and South Korean medical-grade engineering.</p>
+              <button type="button" class="btn btn--primary" data-open-modal="demo-modal">Book a Free Demo</button>
+            </div>
           </div>
         </div>
       </section>
-
-      <!-- 5. INTERACTIVE WATER TECHNOLOGY SHOWCASE (Chart.js + pH Scale + GSAP) -->
-      <div id="technology-root"></div>
 
       <!-- Certifications and recognitions -->
       <section class="section section--compact cert-wall" id="certifications" aria-labelledby="cert-wall-heading">
         <div class="container">
           <div class="product-swiper-head">
             <h2 id="cert-wall-heading" class="section-title section-title--md">
-              <span>300+</span> Global Certifications, Patents &amp; Recognitions
+              300+ Global Certifications, Patents &amp; Recognitions
             </h2>
           </div>
         </div>
         <div class="swiper cert-wall__swiper" id="credentials" aria-labelledby="cert-wall-heading">
           <div class="swiper-wrapper"></div>
-        </div>
-      </section>
-
-      <!-- 5. CATEGORIES SECTION (3-Image Mosaic) -->
-      <section class="section" id="categories" aria-label="Product Families">
-        <div class="container">
-          <div class="families-mosaic">
-            <a
-              href="#products"
-              class="mosaic-tile mosaic-tile--tall"
-              data-filter-series="alkaline-water-ionizers"
-            >
-              <img
-                src="./src/assets/images/banner_image_001.png"
-                alt="Woman holding a glass of pure KYK alkaline water in a sunlit modern home"
-                class="mosaic-tile__img"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="mosaic-tile__overlay">
-                <h3 class="mosaic-tile__title">Alkaline Ionizers</h3>
-                <span class="mosaic-tile__cta">
-                  <span>Explore Range</span>
-                  <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                </span>
-              </div>
-            </a>
-
-            <a
-              href="#products"
-              class="mosaic-tile"
-              data-filter-series="hydrogen-water-generators"
-            >
-              <img
-                src="./src/assets/images/banner_image_002.jpg"
-                alt="Minimalist kitchen with a KYK undersink water system installed neatly beneath the faucet"
-                class="mosaic-tile__img"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="mosaic-tile__overlay">
-                <h3 class="mosaic-tile__title">Hydrogen Generators</h3>
-                <span class="mosaic-tile__cta">
-                  <span>Explore Range</span>
-                  <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                </span>
-              </div>
-            </a>
-
-            <button
-              type="button"
-              class="mosaic-tile mosaic-tile--accent"
-              data-open-modal="demo-modal"
-            >
-              <img
-                src="./src/assets/images/kyk_tech_pouring_1797916517228.jpg"
-                alt="Pure crystal-clear water pouring into a glass"
-                class="mosaic-tile__img"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="mosaic-tile__overlay">
-                <h3 class="mosaic-tile__title">Experience at Home</h3>
-                <span class="mosaic-tile__cta">
-                  <span>Book a Free Demo</span>
-                  <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                </span>
-              </div>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -578,50 +486,8 @@
         </div>
       </section>
 
-      <!-- 10. "WHAT IS MOLECULAR HYDROGEN?" FEATURE BAND -->
-      <section class="section section--tinted" id="molecular-hydrogen" aria-labelledby="h2-heading">
-        <div class="container">
-          <div class="h2-band" data-reveal>
-            <div class="h2-band__media">
-              <figure class="media-frame media-frame--wide">
-                <img
-                  src="./src/assets/images/kyk_molecular_h2_1797916513865.jpg"
-                  alt="Macro studio image of pure translucent water with fine dissolved hydrogen micro-bubbles"
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                />
-              </figure>
-            </div>
-            <div class="h2-band__content">
-              <p class="eyebrow">Science Spotlight</p>
-              <h2 id="h2-heading" class="section-title">What is Molecular Hydrogen?</h2>
-              <p class="section-lead">
-                Smaller than vitamins and naturally neutral in taste, dissolved molecular hydrogen (H₂) is studied worldwide across more than a thousand peer-reviewed papers for its selective antioxidant properties and effortless daily absorption.
-              </p>
-              <div class="h2-band__stats">
-                <div>
-                  <span class="h2-stat__num">2.016 g/mol</span>
-                  <span class="h2-stat__desc">Lightest antioxidant molecule</span>
-                </div>
-                <div>
-                  <span class="h2-stat__num">Up to 1,800+ PPB</span>
-                  <span class="h2-stat__desc">Dissolved H₂ in Higen series</span>
-                </div>
-              </div>
-              <button
-                type="button"
-                class="btn btn--outline"
-                data-open-modal="h2-modal"
-              >
-                <span>Learn More</span>
-                <i class="ri-arrow-right-line" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- Few of Our Esteemed Clients -->
+      <div id="esteemed-clients-root"></div>
 
       <div id="hydrogen-air-root"></div>
 
@@ -633,7 +499,7 @@
             <div class="product-swiper-head__copy">
               <p class="eyebrow">Customer Stories</p>
               <h2 id="reviews-heading" class="section-title section-title--md">
-                Voices from Indian homes
+                Voices from <span class="heading-accent">Indian homes</span>
               </h2>
             </div>
             <div class="product-swiper-head__actions">
@@ -666,7 +532,7 @@
                         <span>Homeowner · Gurugram · Generation II</span>
                       </div>
                     </div>
-                    <div class="review-card__stars" aria-label="5 out of 5 stars">
+                    <div class="review-card__stars" role="img" aria-label="5 out of 5 stars">
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
@@ -696,7 +562,7 @@
                         <span>Physiotherapist · Pune · Higen2+</span>
                       </div>
                     </div>
-                    <div class="review-card__stars" aria-label="5 out of 5 stars">
+                    <div class="review-card__stars" role="img" aria-label="5 out of 5 stars">
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
@@ -726,7 +592,7 @@
                         <span>Architect · Mumbai · KYK Hisha</span>
                       </div>
                     </div>
-                    <div class="review-card__stars" aria-label="5 out of 5 stars">
+                    <div class="review-card__stars" role="img" aria-label="5 out of 5 stars">
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
@@ -756,7 +622,7 @@
                         <span>Product Director · Bengaluru · KYK RE3</span>
                       </div>
                     </div>
-                    <div class="review-card__stars" aria-label="5 out of 5 stars">
+                    <div class="review-card__stars" role="img" aria-label="5 out of 5 stars">
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
                       <i class="ri-star-fill" aria-hidden="true"></i>
@@ -908,6 +774,132 @@
         </div>
       </section>
 
+      <!-- KYK India Buyer Guide (SEO Content Above Footer Strip) -->
+      <section class="section kyk-guide" id="why-kyk" aria-labelledby="why-kyk-heading">
+        <div class="container">
+          <div class="kyk-guide__inner">
+            <h2 id="why-kyk-heading" class="kyk-guide__title">
+              Why should one buy an Alkaline Water Ionizer or Hydrogen Generator from KYK India?
+            </h2>
+            <p>
+              Investing in the right water ionization system ensures your family gets mineral-rich, freshly ionized alkaline and hydrogen water every day. Engineered in South Korea by Dr. KYK (Kim Young-Kwi) with over 46 years of electrochemical R&amp;D and manufactured 100% in-house under ISO 13485 and Medical Device GMP standards, KYK India delivers purpose-built hydration solutions for Indian homes, clinics, and offices. Here&rsquo;s why choosing KYK India is a smart decision:
+            </p>
+
+            <h3>Water Type &amp; TDS Compatibility</h3>
+            <p>
+              Understanding your home&rsquo;s incoming water source helps you choose the ideal installation setup:
+            </p>
+            <ul>
+              <li>
+                <strong>Municipal / soft water (low TDS):</strong> Connects directly to KYK&rsquo;s multi-stage internal filtration and solid titanium-platinum electrolysis plates for crisp alkaline and hydrogen-rich drinking water.
+              </li>
+              <li>
+                <strong>Borewell / hard water (high TDS):</strong> Easily pairs with a pre-filtration or RO + remineralization setup so your KYK ionizer receives clean, balanced input water and delivers steady pH and dissolved H₂ performance.
+              </li>
+            </ul>
+
+            <h3>Advanced Filtration &amp; Electrolysis Technology</h3>
+            <p>
+              KYK systems combine multi-stage carbon purification with medical-grade electrolysis in one compact appliance:
+            </p>
+            <ul>
+              <li>
+                <strong>Complex Dual &amp; Triple Filtration:</strong> Sediment, pre-carbon, and composite carbon cartridges remove dust, rust, chlorine, odour, and impurities while preserving essential minerals.
+              </li>
+              <li>
+                <strong>Embedded Smart Filter Chip:</strong> Tracks exact remaining filter capacity in litres and alerts you automatically via LCD/FND display or voice guidance when genuine replacement filters are due.
+              </li>
+              <li>
+                <strong>Solid Titanium-Platinum Plates (99.99% purity):</strong> 5 to 11 solid electrodes separate water into selectable alkaline drinking levels and mild acidic utility water (ranging up to 4pH&ndash;10pH across models).
+              </li>
+              <li>
+                <strong>DuPont Nafion&trade; PEM Membrane:</strong> Used in hydrogen generators like the Higen series to produce pure, ozone-free and magnesium-free dissolved molecular hydrogen (up to 1,570&ndash;1,800+ ppb).
+              </li>
+              <li>
+                <strong>Automatic Pole Exchange Cleaning (APEC):</strong> Self-cleans electrodes and drains residual water after every dispensing cycle to prevent scale buildup and preserve plate life.
+              </li>
+            </ul>
+
+            <h3>Tankless Direct-Flow &amp; Everyday Convenience</h3>
+            <p>
+              Unlike bulky storage purifiers where water sits for hours, KYK countertop and under-sink systems dispense freshly ionized water continuously at approximately 2&ndash;3 L/min right from your tap. Features such as live digital pH readouts, voice prompts (with ON/OFF toggle), and instant hot &amp; cold dispensing on models like the KYK 777, Higen4+, and REPIA 88 fit seamlessly into modern kitchens.
+            </p>
+
+            <h3>Range of KYK India Systems</h3>
+            <p>
+              KYK India offers a complete range of hydration and hydrogen wellness solutions for every lifestyle:
+              <a href="https://www.kykindia.com/alkaline-products/" target="_blank" rel="noopener noreferrer">Alkaline Water Ionizers</a> (Generation II / Special K1, KYK 33000, KYK Hisha, RE3 / RP3, KYK 777, and 66000 Under-Sink),
+              <a href="https://www.kykindia.com/hydrogen-generator/" target="_blank" rel="noopener noreferrer">Hydrogen Water Generators</a> (Higen1+, Higen2+, Higen3+, Higen4+, and KUF Under-Sink),
+              <a href="https://www.kykindia.com/hydrogen-air/" target="_blank" rel="noopener noreferrer">Hydrogen Air Inhalation</a> systems (Higen A1, A2, A3, and KHB-88),
+              the <a href="https://www.kykindia.com/portable-hydrogen-cap/" target="_blank" rel="noopener noreferrer">Portable Hydrogen Cap (HP100)</a> for travel,
+              the <a href="https://www.kykindia.com/hydrogen-mist/" target="_blank" rel="noopener noreferrer">KYK Hydrogen Mist (HP300)</a> for skin care,
+              the <a href="https://www.kykindia.com/repia-88-hot-cold-alkaline-hydrogen-purifier/" target="_blank" rel="noopener noreferrer">REPIA 88 Instant Hot &amp; Cold Purifier</a>,
+              the <a href="https://www.kykindia.com/my-spa-k-premium-shower/" target="_blank" rel="noopener noreferrer">MY SPA K Premium Shower</a>, and
+              the <a href="https://www.kykindia.com/bottling-unit/" target="_blank" rel="noopener noreferrer">RINA Commercial Unit</a> for large-scale needs.
+            </p>
+
+            <h3>Right Installation &amp; Filter Capacity</h3>
+            <p>
+              Choose the configuration and filter rating that best matches your space and daily usage:
+            </p>
+            <ul>
+              <li>
+                <strong>Compact countertop &amp; portable units:</strong> Ideal for small families, studio apartments, and travel &mdash; single or dual complex filters rated from 3,500 L to 6,000+ L.
+              </li>
+              <li>
+                <strong>Full-size countertop &amp; under-sink (UTC) systems:</strong> Built for larger households, wellness rooms, and offices &mdash; dual and triple composite filters rated up to 9,000&ndash;18,000+ L combined capacity.
+              </li>
+            </ul>
+
+            <h3>Hassle-Free Maintenance &amp; Pan-India Service</h3>
+            <p>
+              KYK India supports customers through its integrated One-Stop Service network covering professional installation, commissioning, technical support, and genuine filter replacements. Built-in automatic electrode washing reduces routine upkeep, while digital filter-life alerts help keep water taste and flow at their best. For assistance or service scheduling, call the toll-free helpline at <a href="tel:18001231523">1800-123-1523</a> or <a href="tel:+919999698483">+91-9999698483</a>.
+            </p>
+
+            <h3>Reliable Warranty &amp; Peace of Mind</h3>
+            <p>
+              Applicable KYK India ionizers are backed by long-term warranty assurance &mdash; including up to a <strong>10-year plate warranty</strong> and a <strong>5-year comprehensive warranty</strong> (exact terms vary by model; register online via the <a href="https://www.kykindia.com/product-registration/" target="_blank" rel="noopener noreferrer">KYK India Product Registration</a> portal). Backed by Seoul National University Hospital IRB-approved pilot research, over 300 global certifications and patents, and nationwide Indian service care since 2013, KYK remains a trusted choice for long-term hydration and wellness.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Strip (Moved above footer with parallax) -->
+      <section class="hero-pillars" aria-label="Core water benefits">
+        <div class="container">
+          <div class="hero-features">
+            <div class="hero-feature">
+              <i class="ri-drop-line" aria-hidden="true"></i>
+              <div>
+                <h2 class="hero-feature__title">Alkaline Water</h2>
+                <p class="hero-feature__desc">Balanced pH output tailored for daily drinking and cooking.</p>
+              </div>
+            </div>
+            <div class="hero-feature">
+              <i class="ri-bubble-chart-line" aria-hidden="true"></i>
+              <div>
+                <h2 class="hero-feature__title">Hydrogen Rich Water</h2>
+                <p class="hero-feature__desc">Dissolved molecular H₂ delivering selective antioxidant support.</p>
+              </div>
+            </div>
+            <div class="hero-feature">
+              <i class="ri-heart-pulse-line" aria-hidden="true"></i>
+              <div>
+                <h2 class="hero-feature__title">Better Health</h2>
+                <p class="hero-feature__desc">Certified electrolysis engineered for clean everyday hydration.</p>
+              </div>
+            </div>
+            <div class="hero-feature">
+              <i class="ri-time-line" aria-hidden="true"></i>
+              <div>
+                <h2 class="hero-feature__title">Longer Life</h2>
+                <p class="hero-feature__desc">Consistent mineral-balanced wellness backed by 47+ years of R&amp;D.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- 13. FOOTER (Flat #333693) -->
@@ -953,6 +945,9 @@
               <a href="https://razorpay.me/@kykcorpindiaprivatelimited" target="_blank" rel="noopener noreferrer" class="footer-pill">Razor Pay Now</a>
               <a href="https://payu.in/pay/8479A2BBDF008722CDD0004A5FA63D03" target="_blank" rel="noopener noreferrer" class="footer-pill">PAYU – Pay Here</a>
               <a href="https://www.kykindia.com/product-registration/" target="_blank" rel="noopener noreferrer" class="footer-pill">Product Registration</a>
+              <a href="https://www.kykindia.com/distributor-enquiry/" target="_blank" rel="noopener noreferrer" class="footer-pill footer-pill--dealer">
+                <i class="ri-shake-hands-line" aria-hidden="true"></i> Become a Dealer
+              </a>
             </div>
           </div>
 

@@ -373,68 +373,6 @@
             "Category page shows MRP 335000; product page and price list show 280000/295000, used here."
           ],
           "product_type": "Alkaline Water Ionizers"
-        },
-        {
-          "id": "kyk-30000-red",
-          "name": "KYK 30000 Red",
-          "category_id": "alkaline-water-ionizers",
-          "url": null,
-          "price": {
-            "currency": "INR",
-            "starting_mrp": 230000,
-            "gst_included": true,
-            "variants": [
-              {
-                "variant": "7 Hybrid",
-                "mrp_inr": 230000
-              }
-            ]
-          },
-          "images": {
-            "main": null,
-            "gallery": [],
-            "detail": []
-          },
-          "video": null,
-          "features": [
-            "7 hybrid plates"
-          ],
-          "specifications": {},
-          "data_notes": [
-            "From the MRP list only; no product page or image found."
-          ],
-          "product_type": "Alkaline Water Ionizers"
-        },
-        {
-          "id": "kyk-25000-yellow",
-          "name": "KYK 25000 Yellow",
-          "category_id": "alkaline-water-ionizers",
-          "url": null,
-          "price": {
-            "currency": "INR",
-            "starting_mrp": 230000,
-            "gst_included": true,
-            "variants": [
-              {
-                "variant": "7 Hybrid",
-                "mrp_inr": 230000
-              }
-            ]
-          },
-          "images": {
-            "main": null,
-            "gallery": [],
-            "detail": []
-          },
-          "video": null,
-          "features": [
-            "7 hybrid plates"
-          ],
-          "specifications": {},
-          "data_notes": [
-            "From the MRP list only; no product page or image found."
-          ],
-          "product_type": "Alkaline Water Ionizers"
         }
       ]
     },
@@ -643,9 +581,20 @@
             "Hidden auto tap",
             "4 filters"
           ],
-          "specifications": {},
+          "specifications": {
+            "hydrogen_ppb": "max 1,570 ppb, avg 1,270 ppb",
+            "filters": "4 premium composite filters",
+            "orp_range": "-410 mV avg, up to -820 mV",
+            "dimensions": "300 (W) × 487 (H) × 465 (D) mm",
+            "weight": "Approx. 20 kg",
+            "power": "AC 220V, 50–60Hz / 70W",
+            "installation": "Counter-top",
+            "electrolytic_cell": "Clearance membrane / short-film electrode system",
+            "water_modes": "Cold H₂, Hot H₂, Strong H₂, Weak H₂, Purified, Sterilizing",
+            "auto_cleaning": "Auto Pole Exchange Cleaning (APEC) & drainage"
+          },
           "data_notes": [
-            "Specifications left empty: the page's table is for the KYK 777 alkaline ionizer. Confirm with KYK."
+            "Specs gathered from KYK India / dealer specification sheets."
           ],
           "product_type": "Hydrogen Water Generators"
         },
@@ -741,10 +690,19 @@
             "detail": []
           },
           "video": null,
-          "features": [],
-          "specifications": {},
+          "features": [
+            "Hydrogen gas inhalation",
+            "Compact portable design",
+            "Timer & concentration control"
+          ],
+          "specifications": {
+            "installation": "Portable",
+            "flow_rate": "100 / 250 cc/min modes",
+            "application": "Personal H₂ air inhalation & wellness",
+            "controls": "Adjustable timer & concentration"
+          },
           "data_notes": [
-            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+            "Specs gathered from KYK India / dealer listings."
           ],
           "product_type": "Hydrogen Air Inhalation"
         },
@@ -770,10 +728,19 @@
             "detail": []
           },
           "video": null,
-          "features": [],
-          "specifications": {},
+          "features": [
+            "Molecular H₂ gas inhalation",
+            "PEM solid-electrolyte cell",
+            "Ozone-free operation"
+          ],
+          "specifications": {
+            "installation": "Counter-top",
+            "application": "Home & wellness H₂ inhalation",
+            "electrolysis": "PEM proton-exchange membrane",
+            "manufacturer": "KYK Co., Ltd. (South Korea)"
+          },
           "data_notes": [
-            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+            "Full brochure specs (flow rate/dimensions) available on request from KYK India."
           ],
           "product_type": "Hydrogen Air Inhalation"
         },
@@ -801,10 +768,21 @@
             "detail": []
           },
           "video": null,
-          "features": [],
-          "specifications": {},
+          "features": [
+            "84,083 PPM hydrogen anions",
+            "Skin & beauty spray therapy",
+            "Continuous usage design"
+          ],
+          "specifications": {
+            "installation": "Counter-top",
+            "output": "84,083 PPM hydrogen anions",
+            "dimensions": "400 × 270 × 270 mm",
+            "weight": "Approx. 11 kg",
+            "power": "AC 110–240V (0.5A)",
+            "capacity": "Continuous usage"
+          },
           "data_notes": [
-            "Product page shows only an image plus store terms in Korean context (KRW shipping, Korean phone number). Review that page."
+            "Specs sourced from KYK Global."
           ],
           "product_type": "Hydrogen Air Inhalation"
         },
@@ -836,12 +814,17 @@
           "video": null,
           "features": [
             "Hydrogen gas inhalation",
-            "Timer and concentration control",
-            "RFID"
+            "Timer & concentration control",
+            "RFID commercial ready"
           ],
-          "specifications": {},
+          "specifications": {
+            "installation": "Cabinet / Clinic",
+            "flow_rate": "100 cc/min & 250 cc/min",
+            "application": "Gas inhalation & beauty care",
+            "controls": "Timer, concentration & RFID system"
+          },
           "data_notes": [
-            "No price published. Shown on the category page."
+            "No price published. Specs sourced from KYK India."
           ],
           "product_type": "Hydrogen Air Inhalation"
         }
@@ -887,12 +870,24 @@
           },
           "video": "https://www.youtube.com/watch?v=2EkDRaRTGPE",
           "features": [
-            "Portable"
+            "Model HP100",
+            "3-min cycle",
+            "USB Type-C & Micro 5-pin"
           ],
-          "specifications": {},
-          "data_notes": [
-            "Specifications are inside images."
-          ],
+          "specifications": {
+            "model_name": "HP100",
+            "components": "Main body 1ea, 28mm bottle gender, USB cable, Micro 5-pin OTG gender, USB C TYPE OTG gender, Clean Master, Manual",
+            "size": "(D)71 x (H)26 (mm)",
+            "weight": "70g",
+            "power": "DC 5V, 0.5A / Power Consumption 2.5W",
+            "recommended_temperature": "10~30°C",
+            "capacity": "300~500ml",
+            "rra_register_number": "R-R-K72-HP100",
+            "operating_time": "Three minutes (1 time)",
+            "manufacturer": "KYK Co., Ltd",
+            "country_of_origin": "Korea"
+          },
+          "data_notes": [],
           "product_type": "Hydrogen Portable Cap"
         }
       ]
@@ -926,10 +921,25 @@
             "detail": []
           },
           "video": "https://www.youtube.com/watch?v=8xKCwN5_y8Q",
-          "features": [],
-          "specifications": {},
+          "features": [
+            "Model HP300",
+            "Hydrogen & moisture skin care",
+            "10-min operating time"
+          ],
+          "specifications": {
+            "product": "Hydrogen Water Mist / Portable Skin Care",
+            "model": "HP300",
+            "size": "42(W) × 125(H) × 22(D) mm",
+            "color": "White / Black",
+            "material": "Distilled Water / Purified water / Mineral water",
+            "operating_time": "10 minutes",
+            "components": "Main 1EA, USB Cable, Citric Acid for cleaning, User's Guide",
+            "power": "DC5V, 1A",
+            "manufacturer": "KYK Co., Ltd.",
+            "country_of_origin": "MADE IN KOREA"
+          },
           "data_notes": [
-            "Details are inside images; no price in page text."
+            "No price in page text."
           ],
           "product_type": "Hydrogen Mist"
         }

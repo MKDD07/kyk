@@ -1,5 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './TechShowcase.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Topic {
   num: string;
@@ -64,12 +68,6 @@ const TOPICS: Topic[] = [
   },
 ];
 
-type GsapLike = {
-  registerPlugin?: (...args: unknown[]) => void;
-  to: (t: Element, v: object) => void;
-  context?: (fn: () => void, scope: Element) => { revert: () => void };
-};
-
 export default function TechShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -77,46 +75,24 @@ export default function TechShowcase() {
     const root = sectionRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let ctx: { revert: () => void } | undefined;
-
-    const init = () => {
-      const win = window as Window & { gsap?: GsapLike; ScrollTrigger?: unknown };
-      if (!win.gsap || !win.ScrollTrigger || !win.gsap.context) return;
-      win.gsap.registerPlugin?.(win.ScrollTrigger);
-
-      const cards = Array.from(root.querySelectorAll<HTMLElement>('.ts-stack-card'));
-      if (!cards.length) return;
-
-      ctx = win.gsap.context(() => {
-        cards.forEach((card, i) => {
-          // Scale only (opacity stays 1 so previous text never bleeds through!)
-          const nextCard = cards[i + 1];
-          if (nextCard) {
-            win.gsap!.to(card, {
-              scale: 0.95,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: nextCard,
-                start: 'top 85%',
-                end: 'top 20%',
-                scrub: 0.6,
-              },
-            });
-          }
+    const ctx = gsap.context(() => {
+      const cards = root.querySelectorAll<HTMLElement>('.ts-stack-card');
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        gsap.to(card, {
+          scale: 0.95,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: next,
+            start: 'top 85%',
+            end: 'top 20%',
+            scrub: 0.6,
+          },
         });
-      }, root);
-    };
-
-    if ((window as Window & { gsap?: GsapLike }).gsap) {
-      init();
-    } else {
-      window.addEventListener('load', init, { once: true });
-    }
-
-    return () => {
-      window.removeEventListener('load', init);
-      ctx?.revert();
-    };
+      });
+    }, root);
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -149,7 +125,7 @@ export default function TechShowcase() {
                     {topic.num} · {topic.label}
                   </span>
                 </div>
-                <h3 className="ts-stack-card__title">{topic.title}</h3>
+                <h2 className="ts-stack-card__title">{topic.title}</h2>
                 <p className="ts-stack-card__text">{topic.body}</p>
 
                 <dl className="ts-stack-facts">
@@ -162,7 +138,7 @@ export default function TechShowcase() {
                 </dl>
 
                 {topic.showPh && (
-                  <div className="ts-ph" aria-label="pH scale from 3.5 acidic to 10.5 strong alkaline">
+                  <div className="ts-ph" role="group" aria-label="pH scale from 3.5 acidic to 10.5 strong alkaline">
                     <div className="ts-ph__bar" />
                     <div className="ts-ph__labels">
                       <span>3.5 Acidic</span>

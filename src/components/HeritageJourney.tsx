@@ -1,27 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './HeritageJourney.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Chapter {
   year: string;
   location: string;
   title: string;
   desc: string;
+  image: string;
+  alt: string;
 }
 
-const PILLARS = [
-  {
-    title: 'Global Presence',
-    desc: 'Headquartered in South Korea; trusted across India, Asia, Europe & North America.',
-  },
-  {
-    title: 'Dr. KYK Institute',
-    desc: '46+ years of water-science R&D, patents, and university hospital trials.',
-  },
-  {
-    title: 'In-House Craft',
-    desc: '100% in-house Korean manufacturing under ISO 13485 & US FDA registration.',
-  },
-] as const;
+const BASE = import.meta.env.BASE_URL;
 
 const CHAPTERS: Chapter[] = [
   {
@@ -29,97 +22,121 @@ const CHAPTERS: Chapter[] = [
     location: 'Seoul, South Korea',
     title: 'Foundation in South Korea',
     desc: 'Established by water scientist Dr. KYK with a singular vision: engineer medical-grade water systems grounded in electrochemical research.',
+    image: `${BASE}src/assets/images/kyk02927.webp`,
+    alt: 'Dr. KYK founder portrait',
   },
   {
     year: '1990s–2000s',
-    location: 'South Korea',
+    location: 'Global Standards',
     title: '100% In-House Manufacturing',
     desc: 'Built vertically integrated Korean facilities designing electrolysis chambers, solid titanium-platinum plates, and power systems entirely in-house.',
+    image: `${BASE}src/assets/images/kyk_cat_alkaline_1797916513739.jpg`,
+    alt: 'KYK precision countertop water ionizer engineering',
   },
   {
     year: '2013',
-    location: 'New Delhi, India',
+    location: 'Pan-India Network',
     title: 'Arrival in India',
     desc: 'Launched as a 100% Indian-partner-owned organization, pairing Korean laboratory precision with nationwide installation and service care.',
+    image: `${BASE}src/assets/images/kyk_hero_ionizer_1797916515134.jpg`,
+    alt: 'KYK water ionizer in a modern Indian home kitchen',
   },
   {
     year: '2018',
-    location: 'Seoul National University Hospital',
+    location: 'SNU Bundang Hospital',
     title: 'Landmark Human Clinical Trial',
-    desc: 'IRB-approved clinical research evaluated KYK alkaline-reduced water in a randomized, double-blind, placebo-controlled pilot trial.',
+    desc: 'Korea’s first IRB-approved alkaline hydrogen water clinical trial evaluated KYK water in a randomized, double-blind, placebo-controlled pilot study.',
+    image: `${BASE}src/assets/images/kyk_lab_research_1797916515710.jpg`,
+    alt: 'KYK clinical laboratory research and testing',
   },
   {
     year: 'Today',
     location: 'Global · India',
     title: '46+ Years of R&D Excellence',
     desc: 'Backed by over 300 international certifications, patents, and invention awards serving homes, clinics, and wellness spaces worldwide.',
+    image: `${BASE}src/assets/images/kyk_molecular_h2_1797916513865.jpg`,
+    alt: 'Molecular hydrogen micro-bubbles in pure water',
   },
 ];
 
-type GsapLike = {
-  registerPlugin?: (...args: unknown[]) => void;
-  from: (t: Element | NodeListOf<Element> | Element[], v: object) => void;
-  fromTo: (t: Element | NodeListOf<Element> | Element[], from: object, to: object) => void;
-};
-
 export default function HeritageJourney() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const root = sectionRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const init = () => {
-      const win = window as Window & { gsap?: GsapLike; ScrollTrigger?: unknown };
-      if (!win.gsap || !win.ScrollTrigger) return;
-      win.gsap.registerPlugin?.(win.ScrollTrigger);
-      win.gsap.from(root.querySelectorAll('.hj-copy, .hj-media, .hj-pillar'), {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: root, start: 'top 84%', once: true },
-      });
+    const track = trackRef.current;
+    const fill = fillRef.current;
+    if (!root || !track || !fill) return;
 
-      // Vertical progress line follows scroll through the journey cards
-      const spineFill = root.querySelector('.hj-spine__fill');
-      const timeline = root.querySelector('.hj-timeline-cards');
-      if (spineFill && timeline) {
-        win.gsap.fromTo(
-          spineFill,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: timeline,
-              start: 'top 70%',
-              end: 'bottom 60%',
-              scrub: 0.4,
-            },
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = Array.from(track.querySelectorAll<HTMLElement>('.hj-step'));
+    if (!items.length) return;
+
+    const updateRailBounds = () => {
+      const firstDot = items[0].querySelector<HTMLElement>('.hj-step__dot');
+      const lastDot = items[items.length - 1].querySelector<HTMLElement>('.hj-step__dot');
+      if (!firstDot || !lastDot) return;
+      const trackRect = track.getBoundingClientRect();
+      const firstRect = firstDot.getBoundingClientRect();
+      const lastRect = lastDot.getBoundingClientRect();
+      const top = firstRect.top - trackRect.top + firstRect.height / 2;
+      const height = Math.max(0, lastRect.top - firstRect.top);
+      track.style.setProperty('--rail-top', `${top}px`);
+      track.style.setProperty('--rail-height', `${height}px`);
+    };
+
+    updateRailBounds();
+    const ro = new ResizeObserver(updateRailBounds);
+    ro.observe(track);
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        fill,
+        { scaleY: still ? 1 : 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: track,
+            start: 'top 55%',
+            end: 'bottom 55%',
+            scrub: still ? false : 0.35,
           },
-        );
-      }
+        },
+      );
 
-      root.querySelectorAll('.hj-tcard').forEach((card) => {
-        win.gsap!.from(card, {
-          y: 24,
-          opacity: 0,
-          duration: 0.55,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+      items.forEach((item, index) => {
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 58%',
+          end: 'bottom 58%',
+          onEnter: () => setActiveIndex(index),
+          onEnterBack: () => setActiveIndex(index),
         });
       });
+    }, root);
+
+    return () => {
+      ctx.revert();
+      ro.disconnect();
     };
-    if ((window as Window & { gsap?: GsapLike }).gsap) {
-      init();
-      return;
-    }
-    window.addEventListener('load', init, { once: true });
-    return () => window.removeEventListener('load', init);
   }, []);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.fromTo(
+      card.querySelectorAll('.hj-showcase__anim'),
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.45, stagger: 0.045, ease: 'power2.out', overwrite: 'auto' },
+    );
+  }, [activeIndex]);
+
+  const active = CHAPTERS[activeIndex] ?? CHAPTERS[0];
 
   return (
     <section
@@ -129,71 +146,74 @@ export default function HeritageJourney() {
       aria-labelledby="about-heading"
     >
       <div className="container">
-        <div className="hj-grid">
-          <div className="hj-copy">
-            <h2 id="about-heading" className="hj-title">
-              Four decades of Korean engineering. Founded by Dr. KYK (Kim Young-Kwi), Water Scientist.
-            </h2>
-            <p className="hj-text">
-              In 1980, water scientist Dr. KYK established KYK Co. Ltd. in South Korea around a simple conviction: the quality of daily water shapes the longevity of every household. Unlike assembled consumer purifiers, KYK designs, tests, and manufactures every critical component 100% in-house.
-            </p>
-            <p className="hj-text">
-              From pioneering medical-grade electrolysis chambers to securing over 300 international certifications, patents, and invention awards, KYK arrived in India in 2013 as a 100% Indian-partner-owned organization — pairing Korean laboratory precision with nationwide Indian care.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="hj-media"
-            data-open-modal="video-modal"
-            aria-label="Play KYK Research and Development film"
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}src/assets/images/kyk02927.webp`}
-              alt="Dr. KYK (Kim Young-Kwi) — Water Scientist and Founder"
-              width="1066"
-              height="1600"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-            <span className="hj-media__caption">
-              <strong>Dr. KYK (Kim Young-Kwi) — Water Scientist &amp; Founder</strong>
-              <span>South Korean Research &amp; Development · Est. 1980</span>
-            </span>
-          </button>
-        </div>
-
-        <div className="hj-pillars">
-          {PILLARS.map((p) => (
-            <div key={p.title} className="hj-pillar">
-              <strong>{p.title}</strong>
-              <p>{p.desc}</p>
-            </div>
-          ))}
+        <div className="hj-head">
+          <h2 id="about-heading" className="section-title">
+            Heritage
+          </h2>
         </div>
 
         <div className="hj-journey">
-          <div className="hj-journey__head">
-            <h3 className="section-title section-title--md">
-              From Seoul Research Lab to Discerning Indian Homes
-            </h3>
-          </div>
+          <div className="hj-journey__layout">
+            {/* Left: Precision Stroke + Dots Track */}
+            <div ref={trackRef} className="hj-steps" role="group" aria-label="KYK history timeline">
+              <div className="hj-rail" aria-hidden="true">
+                <div ref={fillRef} className="hj-rail__fill" />
+              </div>
 
-          <div className="hj-timeline-cards">
-            <div className="hj-spine" aria-hidden="true">
-              <div className="hj-spine__fill" />
+              {CHAPTERS.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                const isPast = idx < activeIndex;
+                return (
+                  <button
+                    key={item.year}
+                    type="button"
+                    className={`hj-step${isActive ? ' is-active' : ''}${isPast ? ' is-past' : ''}`}
+                    aria-current={isActive ? 'step' : undefined}
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    <span className="hj-step__dot" aria-hidden="true" />
+                    <span className="hj-step__body">
+                      <span className="hj-step__meta">{item.location}</span>
+                      <span className="hj-step__year">{item.year}</span>
+                      <span className="hj-step__title">{item.title}</span>
+                      <span className="hj-step__desc">{item.desc}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            {CHAPTERS.map((item) => (
-              <article key={item.year} className="hj-tcard">
-                <div className="hj-tcard__when">
-                  <span className="hj-tcard__year">{item.year}</span>
-                  <span className="hj-tcard__loc">{item.location}</span>
+            {/* Right: Sticky Year Card with Full Right-Side Image & Light White Fade */}
+            <div className="hj-showcase-wrap">
+              <div ref={cardRef} className="hj-showcase" aria-live="polite">
+                <div className="hj-showcase__media" aria-hidden="true">
+                  {CHAPTERS.map((ch, idx) => (
+                    <img
+                      key={ch.year}
+                      src={ch.image}
+                      alt=""
+                      className={`hj-showcase__img${idx === activeIndex ? ' is-active' : ''}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
+                  <div className="hj-showcase__fade" />
                 </div>
-                <h4 className="hj-tcard__title">{item.title}</h4>
-                <p className="hj-tcard__desc">{item.desc}</p>
-              </article>
-            ))}
+
+                <div className="hj-showcase__content">
+                  <div className="hj-showcase__top hj-showcase__anim">
+                    <span className="hj-showcase__meta">{active.location}</span>
+                  </div>
+
+                  <div className="hj-showcase__year hj-showcase__anim">{active.year}</div>
+
+                  <div className="hj-showcase__divider" aria-hidden="true" />
+
+                  <h3 className="hj-showcase__title hj-showcase__anim">{active.title}</h3>
+                  <p className="hj-showcase__desc hj-showcase__anim">{active.desc}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

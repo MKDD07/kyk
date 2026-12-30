@@ -1,3 +1,5 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createProductCard } from './productCard';
 import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalog';
 /* ==========================================================================
@@ -7,6 +9,20 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
 
 (() => {
   "use strict";
+
+  const heroVideo = document.getElementById("youtube_h068");
+  const playVideo = document.querySelector(".hero__play");
+  playVideo?.addEventListener("click", () => {
+    if (heroVideo.hidden) {
+      heroVideo.src = heroVideo.dataset.src;
+      heroVideo.hidden = false;
+      playVideo.textContent = "Stop video";
+    } else {
+      heroVideo.hidden = true;
+      heroVideo.removeAttribute("src");
+      playVideo.textContent = "Play video";
+    }
+  });
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -180,6 +196,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
 
   const openDrawer = () => {
     if (!mobileDrawer || !drawerBackdrop || !menuToggle) return;
+    mobileDrawer.inert = false;
     mobileDrawer.hidden = false;
     drawerBackdrop.hidden = false;
     requestAnimationFrame(() => {
@@ -196,6 +213,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
     if (!mobileDrawer || !drawerBackdrop || !menuToggle) return;
     mobileDrawer.classList.remove("is-open");
     drawerBackdrop.classList.remove("is-open");
+    mobileDrawer.inert = true;
     mobileDrawer.setAttribute("aria-hidden", "true");
     menuToggle.setAttribute("aria-expanded", "false");
     document.body.classList.remove("is-locked");
@@ -312,6 +330,8 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
           const variant = product.price.variants[index];
           choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
           card.querySelector('.product-card__desc strong').textContent = formatPrice(variant.mrp_inr);
+          const priceLabel = card.querySelector('.product-card__price-label');
+          if (priceLabel) priceLabel.textContent = variant.variant;
         };
       });
     });
@@ -345,14 +365,17 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
     const nextId = `${mountId}-next`;
     const pagId = `${mountId}-pagination`;
 
+    const headingHtml = heading.replace(
+      /Water Ionizers|Water Generators/,
+      '<span class="heading-accent">$&</span>',
+    );
     const showHead = category.id !== 'hydrogen-air-inhalation';
 
     mountEl.innerHTML = `
       <div class="container">
         ${showHead ? `<div class="product-swiper-head">
           <div class="product-swiper-head__copy">
-            <h2 id="${mountId}-heading" class="section-title section-title--md">${heading}</h2>
-            ${description ? `<p class="section-lead">${description}</p>` : ''}
+            <h2 id="${mountId}-heading" class="section-title section-title--md">${headingHtml}</h2>
           </div>
           <div class="product-swiper-head__actions">
             ${ctaLabel && ctaHref ? `<a href="${ctaHref}" class="product-card__cta">${ctaLabel}</a>` : ""}
@@ -486,42 +509,68 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
             <button type="button" class="carousel-btn next" aria-label="Next collection"></button>
           </div>
         </div>
-        <nav class="swiper" aria-labelledby="collections-heading">
+        <nav class="swiper products-swiper" aria-labelledby="collections-heading">
           <div class="swiper-wrapper"></div>
+          <div class="swiper-pagination"></div>
         </nav>
       </div>`;
 
+    const collectionImages = {
+      'alkaline-water-ionizers': 'alkaline-water-ionizers.png',
+      'hydrogen-water-generators': 'hydrogen-water-generators.png',
+      'hydrogen-air-inhalation': 'hydrogen-air-inhalation.png',
+      'portable-hydrogen-cap': 'portable-hydrogen-cap.png',
+      'hydrogen-mist': 'hydrogen-mist.png',
+    };
     const links = section.querySelector('.swiper-wrapper');
-    for (const { name, products, url } of catalog) {
+    for (const { id, name, products, url } of catalog.slice(0, 5)) {
       const link = document.createElement('a');
       link.className = 'swiper-slide category-card';
       link.href = url;
       const count = products.length;
-      link.setAttribute('aria-label', `${name}, ${count} ${count === 1 ? 'model' : 'models'}`);
       link.innerHTML = `
         <div class="category-card__media" data-photo></div>
-        <h3 class="category-card__title">${name}<sup>${count}</sup></h3>`;
-      const cover = products.find(model => model.images.main) || products[0];
-      if (cover) showPhoto(link.querySelector('[data-photo]'), cover);
+        <h3 class="category-card__title">${name} <sup>${count}<span class="sr-only"> ${count === 1 ? 'model' : 'models'}</span></sup></h3>`;
+      const media = link.querySelector('[data-photo]');
+      if (collectionImages[id]) {
+        const img = document.createElement('img');
+        img.src = `${import.meta.env.BASE_URL}assets/collections/${collectionImages[id]}`;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        media.append(img);
+      } else {
+        const cover = products.find(model => model.images.main) || products[0];
+        if (cover) showPhoto(media, cover);
+      }
       links.append(link);
     }
     document.getElementById('product-categories').append(section);
     if (typeof window.Swiper === 'function') {
       new window.Swiper(section.querySelector('nav'), {
-        slidesPerView: 1.5,
-        spaceBetween: parseFloat(getComputedStyle(section.querySelector('.category-card__title')).paddingLeft),
-        breakpoints: {
-          480: { slidesPerView: 2 },
-          720: { slidesPerView: 3 },
-          960: { slidesPerView: 4 },
-          1200: { slidesPerView: 5 },
-        },
+        a11y: { slideRole: null, slideLabelMessage: null },
+        effect: "slide",
+        slidesPerView: 1.15,
+        spaceBetween: 16,
+        grabCursor: true,
+        keyboard: { enabled: true },
         navigation: { prevEl: section.querySelector('.prev'), nextEl: section.querySelector('.next') },
+        pagination: {
+          el: section.querySelector('.swiper-pagination'),
+          type: 'progressbar',
+        },
+        breakpoints: {
+          640: { slidesPerView: 2.2, spaceBetween: 16 },
+          960: { slidesPerView: 3.25, spaceBetween: 20 },
+          1280: { slidesPerView: 5, spaceBetween: 20 },
+        },
       });
     }
   };
 
   const initSwipers = () => {
+    mountCollections();
+
     const featuredIds = [
       'kyk-gen2', 'higen1', 'kyk-hisha', 'higen-a1',
       'h2-cap', 'kyk-re3', 'higen3', 'repia-88',
@@ -533,10 +582,12 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
       products: featuredIds.map(id => PRODUCTS.find(model => model.id === id)).filter(Boolean),
     });
 
-    mountCollections();
-
     const moreProducts = [];
     for (const category of catalog) {
+      if (category.id === 'alkaline-water-ionizers') {
+        const alkalineStageRoot = document.getElementById('alkaline-water-stage-root');
+        if (alkalineStageRoot) document.getElementById('product-categories').append(alkalineStageRoot);
+      }
       if (category.id === 'hydrogen-air-inhalation') {
         const hydrogenAirRoot = document.getElementById('hydrogen-air-root');
         if (hydrogenAirRoot) document.getElementById('product-categories').append(hydrogenAirRoot);
@@ -552,6 +603,11 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
 
     const carousel = new window.Swiper(gallery, {
       slidesPerView: "auto",
+      spaceBetween: 24,
+      breakpoints: {
+        768: { spaceBetween: 40 },
+        1280: { spaceBetween: 64 },
+      },
       grabCursor: true,
       rewind: true,
       speed: prefersReducedMotion ? 0 : 350,
@@ -832,24 +888,29 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
   });
 
   // Mobile accordion toggle for footer link columns
-  document.querySelectorAll(".footer-col .footer-heading").forEach((heading) => {
-    heading.setAttribute("role", "button");
-    heading.setAttribute("tabindex", "0");
-    heading.setAttribute("aria-expanded", "false");
-    const toggle = () => {
-      if (window.innerWidth > 767) return;
-      const col = heading.closest(".footer-col");
-      if (!col) return;
-      const isOpen = col.classList.toggle("is-open");
-      heading.setAttribute("aria-expanded", String(isOpen));
+  const compactFooter = window.matchMedia("(max-width: 767px)");
+  document.querySelectorAll(".footer-col .footer-heading").forEach((heading, index) => {
+    const col = heading.closest(".footer-col");
+    const links = col.querySelector(".footer-links");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    links.id = links.id || `footer-links-${index}`;
+    button.setAttribute("aria-controls", links.id);
+
+    const sync = () => {
+      const expanded = !compactFooter.matches || col.classList.contains("is-open");
+      links.hidden = !expanded;
+      button.setAttribute("aria-expanded", String(expanded));
+      if (compactFooter.matches && !heading.contains(button)) heading.replaceChildren(button);
+      if (!compactFooter.matches) heading.textContent = button.textContent;
     };
-    heading.addEventListener("click", toggle);
-    heading.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggle();
-      }
+    button.addEventListener("click", () => {
+      col.classList.toggle("is-open");
+      sync();
     });
+    compactFooter.addEventListener("change", sync);
+    sync();
   });
 
   // Header buttons and React sections can mount after the initial document scan.
@@ -980,15 +1041,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
      ------------------------------------------------------------------------ */
 
   const initMotion = () => {
-    if (
-      prefersReducedMotion ||
-      typeof window.gsap === "undefined" ||
-      typeof window.ScrollTrigger === "undefined"
-    ) {
-      return;
-    }
-
-    const { gsap, ScrollTrigger } = window;
+    if (prefersReducedMotion) return;
     gsap.registerPlugin(ScrollTrigger);
 
     gsap.utils.toArray("[data-reveal]").forEach((el) => {
@@ -1090,23 +1143,6 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
 
     // Footer parallax glow drift + subtle lift
     const footerEl = document.querySelector(".site-footer");
-    const footerParallax = document.querySelector(".site-footer__parallax");
-    if (footerEl && footerParallax) {
-      gsap.fromTo(
-        footerParallax,
-        { yPercent: -12 },
-        {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: footerEl,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1
-          }
-        }
-      );
-    }
     if (footerEl) {
       gsap.from(footerEl.querySelectorAll(".footer-grid > *"), {
         y: 22,
@@ -1121,62 +1157,6 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
           once: true
         }
       });
-    }
-
-    // Full-width Legacy dual-layer parallax section
-    const legacySection = document.querySelector(".legacy-parallax");
-    if (legacySection) {
-      const legacyBg = legacySection.querySelector(".legacy-parallax__bg");
-      const legacyFg = legacySection.querySelector(".legacy-parallax__fg");
-      if (legacyBg) {
-        gsap.fromTo(
-          legacyBg,
-          { yPercent: -8, scale: 1.06 },
-          {
-            yPercent: 8,
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: legacySection,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8
-            }
-          }
-        );
-      }
-      gsap.fromTo(
-        legacySection,
-        { "--legacy-fade": 0 },
-        {
-          "--legacy-fade": 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: legacySection,
-            start: "center center",
-            end: "bottom 20%",
-            scrub: 0.4
-          }
-        }
-      );
-      if (legacyFg) {
-        gsap.fromTo(
-          legacyFg,
-          { yPercent: 45, scale: 0.5, opacity: 0.25 },
-          {
-            yPercent: -35,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: legacySection,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6
-            }
-          }
-        );
-      }
     }
 
     // About minimal section: GSAP clip reveal + video parallax + staggered stats
@@ -1248,7 +1228,7 @@ import { allModels as PRODUCTS, catalog, showPhoto, formatPrice } from './catalo
       "Water, Reimagined. Wellness, Elevated.",
       "Pure Alkaline & Hydrogen-Rich Water.",
       "Korean Medical-Grade Science Since 1980.",
-      "Clean, Antioxidant Hydration Every Day."
+      "Clean, Antioxidant Hydration Every Day.",
     ];
 
     let currentIdx = 0;

@@ -1,45 +1,88 @@
-/* ==========================================================================
-   KYK INDIA — HYDROGEN AIR INHALATION
-   Reuses theme classes (.h2-band, .section-title, .section-lead, .btn, .media-frame)
-   ========================================================================== */
+#hydrogen-air {
+  padding-block: var(--section-space, clamp(2.5rem, 5vw, 5rem));
+}
+
+.hydrogen-air__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.hydrogen-air__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  max-width: 34rem;
+}
+
+.hydrogen-air__desc {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text);
+}
+
+.hydrogen-air__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.hydrogen-air__stats strong {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.hydrogen-air__stats span {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
 
 .hydrogen-air__actions {
-  margin-top: var(--space-3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.75rem;
+  margin-top: 0.35rem;
 }
 
 .hydrogen-air__video {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg, 24px);
   overflow: hidden;
-  background-color: var(--color-tint);
+  background: #10141c;
 }
 
-.hydrogen-air__poster {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
+.hydrogen-air__poster,
 .hydrogen-air__iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  object-fit: cover;
   pointer-events: none;
 }
 
-@media (min-width: 960px) {
-  .hydrogen-air__band {
-    grid-template-columns: 1fr 1.15fr;
+@media (max-width: 960px) {
+  .hydrogen-air__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .hydrogen-air__content {
+    max-width: none;
   }
 }
